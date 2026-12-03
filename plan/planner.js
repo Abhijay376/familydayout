@@ -28,7 +28,7 @@
     return ["ggon", "Toddler zone and soft play", "Play frames and slides", "Often has a height limit", "Made for younger kids"];
   }
   const INDOOR = new Set(["indoor_play", "cinema", "library", "museum_gallery", "climbing", "shopping_centre"]);
-  const FREE = new Set(["playground", "park", "beach", "library", "skate_bmx_pump", "trail_walk", "trail_bike"]);
+  const FREE = new Set(["playground", "park", "beach", "library", "skate_bmx_pump", "trail_walk", "trail_bike", "shopping_centre"]);
   const LABEL = {playground: "Playground", park: "Park", skate_bmx_pump: "Skate park", pool_water_play: "Pool or water play", beach: "Beach",
     climbing: "Climbing", cinema: "Cinema", library: "Library", museum_gallery: "Museum or gallery", zoo_farm_wildlife: "Animals",
     shopping_centre: "Shopping centre", indoor_play: "Indoor play", trail_walk: "Walk", trail_bike: "Bike trail"};
@@ -101,7 +101,10 @@
     return out;
   }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-  const money = c => c === 0 ? "Free" : c == null ? "Check price" : "$" + c;
+  const PRICE = {"keilor-downs/brimbank-aquatic-and-wellness-centre": "Child $7, adult $9.30, family $24.30, under 5s free", "carlton/carlton-baths": "Child $5.50, adult $8.70, family $22.20", "balwyn-north/boroondara-sports-complex": "Child $6.85, adult $8.60, family $22.15"};
+  const pr = p => { const c = cost(p); if (c === 0) return "Free"; if (PRICE[p[5]]) return PRICE[p[5]]; if (p[2] === "pool_water_play") return /swim school|kingswim|elite swimming/i.test(p[1]) ? "Swim lessons (book ahead)" : "Swim entry about $5–$8 a child, $8–$10 an adult"; return c == null ? "Paid entry" : "$" + c; };
+  const mapb = p => { const la = +p[6], ln = +p[7]; if (!la || !ln) return ""; const d = 0.006; return `<h3>Map</h3><iframe class="pmap" title="Map of ${esc(p[1])}" loading="lazy" style="width:100%;height:240px;border:0;border-radius:12px" src="https://www.openstreetmap.org/export/embed.html?bbox=${ln - d},${la - d * 0.8},${ln + d},${la + d * 0.8}&layer=mapnik&marker=${la},${ln}"></iframe><p class="meta"><a href="https://www.google.com/maps/dir/?api=1&destination=${la},${ln}" target="_blank" rel="noopener">Get directions</a> · <a href="https://www.openstreetmap.org/?mlat=${la}&mlon=${ln}#map=17/${la}/${ln}" target="_blank" rel="noopener">Bigger map</a></p>`; };
+  const money = c => c === 0 ? "Free" : c == null ? "Paid entry" : "$" + c;
   function badges(p) {
     const f = p[8] || {}, b = [`<span>${LABEL[p[2]] || ""}</span>`, isIndoor(p) ? '<span class="rain">Fine in rain</span>' : '<span class="bad">Outdoors</span>'];
     if (f.fenced === "yes") b.push('<span class="ok">Fenced</span>');
@@ -117,7 +120,7 @@
       <span class="v-${x.v}">${x.v === "not" ? "Not suitable" : x.v === "great" ? "Great" : "OK"}</span><span class="meta">${esc(x.why)}</span></div>`).join("");
     return `<article class="pcard ${a.tier}"><div class="phead"><div><h3><a href="${KDO.root}vic/${p[5]}/">${esc(p[1])}</a></h3>
       <div class="meta">${p[3]} km · about ${p[4]} min drive${p[4] > Q.drive ? ' · <span class="further">A bit further</span>' : ""}</div></div>
-      <div class="cost">${money(cost(p))}</div></div><div class="fitall ${a.tier}">${a.tier === "top" ? "Great for everyone" : "Works for most of the crew"}</div>${a.note ? `<div class="warnline">${esc(a.note)}</div>` : ""}
+      <div class="cost">${pr(p)}</div></div><div class="fitall ${a.tier}">${a.tier === "top" ? "Great for everyone" : "Works for most of the crew"}</div>${a.note ? `<div class="warnline">${esc(a.note)}</div>` : ""}
       <div class="icons">${badges(p)}</div><div class="fits">${fits}</div>${revLine(p)}<div class="btns"><button class="plan-btn" data-id="${p[0]}">Plan my day here</button><button class="ghost" type="button" data-rev="${p[0]}">Write a review</button></div></article>`;
   }
   function dist(a, b) { const r = Math.PI / 180, x = (b[7] - a[7]) * Math.cos((a[6] + b[6]) / 2 * r), y = b[6] - a[6]; return Math.round(Math.sqrt(x * x + y * y) * 111 * 10) / 10; }
@@ -207,14 +210,14 @@
   function planCard(pl, i, Q) {
     if (pl.type === "together") {
       const p = pl.a.p;
-      return `<article class="pcard dayplan top"><div class="who">Everyone together</div><h3><a href="${KDO.root}vic/${p[5]}/">${esc(p[1])}</a></h3><p class="meta">${LABEL[p[2]]} · ${p[3]} km · about ${p[4]} min drive · ${money(cost(p))}</p>
+      return `<article class="pcard dayplan top"><div class="who">Everyone together</div><h3><a href="${KDO.root}vic/${p[5]}/">${esc(p[1])}</a></h3><p class="meta">${LABEL[p[2]]} · ${p[3]} km · about ${p[4]} min drive · ${pr(p)}</p>
         <ul class="tl"><li><b>Morning</b> ${esc(p[1])}: ${esc(pl.a.out.map(x => x.why).filter((v, j, a) => a.indexOf(v) === j).join("; "))}.</li>
         <li><b>Lunch</b> ${lunchLine(pl.lunch)}</li></ul><button class="plan-btn" type="button" data-plan="${i}">See the full day</button></article>`;
     }
     const ad = Q.adults - 1;
     return `<article class="pcard dayplan splitcard"><div class="who">Split up, then meet for lunch</div>
-      <div class="two"><div class="half"><b>1 adult + the ${names(pl.g.older)}</b><h3><a href="${KDO.root}vic/${pl.a.p[5]}/">${esc(pl.a.p[1])}</a></h3><p class="meta">${LABEL[pl.a.p[2]]} · ${pl.a.p[4]} min drive · ${money(cost(pl.a.p))}</p></div>
-      <div class="half"><b>${ad} adult${ad > 1 ? "s" : ""} + the ${names(pl.g.younger)}</b><h3><a href="${KDO.root}vic/${pl.b.p[5]}/">${esc(pl.b.p[1])}</a></h3><p class="meta">${LABEL[pl.b.p[2]]} · ${pl.b.p[4]} min drive · ${money(cost(pl.b.p))}</p></div></div>
+      <div class="two"><div class="half"><b>1 adult + the ${names(pl.g.older)}</b><h3><a href="${KDO.root}vic/${pl.a.p[5]}/">${esc(pl.a.p[1])}</a></h3><p class="meta">${LABEL[pl.a.p[2]]} · ${pl.a.p[4]} min drive · ${pr(pl.a.p)}</p></div>
+      <div class="half"><b>${ad} adult${ad > 1 ? "s" : ""} + the ${names(pl.g.younger)}</b><h3><a href="${KDO.root}vic/${pl.b.p[5]}/">${esc(pl.b.p[1])}</a></h3><p class="meta">${LABEL[pl.b.p[2]]} · ${pl.b.p[4]} min drive · ${pr(pl.b.p)}</p></div></div>
       <p class="meta">The two places are about ${pl.apart} km apart.</p><ul class="tl"><li><b>Lunch together</b> ${lunchLine(pl.lunch)}</li></ul>
       <button class="plan-btn" type="button" data-plan="${i}">See the full day</button></article>`;
   }
@@ -244,7 +247,8 @@
       <li><b>${t(Math.max(end, 720))}</b> Lunch: ${lunchLine(l)}</li>
       <li><b>${t(Math.max(end, 720) + 60)}</b> ${kids.some(k => k.age < 3) && !Q.teen ? "Head home for the little one's nap." : "Head home, or add a park stop on the way."}</li></ul>
       ${back ? `<h3>If it rains</h3><p>Switch to <a href="${KDO.root}vic/${back.p[5]}/">${esc(back.p[1])}</a>, about ${dist(p, back.p)} km away.</p>` : ""}
-      <h3>What it costs</h3><p>${money(cost(p))}${cost(p) == null ? ": check the venue's website before you go." : ""}</p>
+      ${mapb(p)}
+      <h3>What it costs</h3><p>${pr(p)}${cost(p) == null ? (PRICE[p[5]] ? " (casual swim prices from the centre's website, December 2026)" : " (typical Melbourne council pool prices; the centre's website has today's price)") : ""}</p>
       <h3>What to bring</h3><ul class="carry">${bring([p], Q).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       <h3>Good to know</h3><p>${f.toilet != null ? `Nearest toilet about ${f.toilet} m away. ` : "No public toilet in our data nearby. "}${Q.teen ? "Check the venue's age rules for teens without an adult." : ""}</p>`);
   }
@@ -253,7 +257,7 @@
       <li><b>${t(r5(570 + a.p[4]))}</b> ${esc(a.p[1])}.</li><li><b>${t(745)}</b> Head to lunch.</li></ul></div>`;
     dlg(`<h2>Your split day</h2><p class="meta">Two cars, two outings, one lunch together.</p><div class="two">${mk(pl.a, "The " + names(pl.g.older))}${mk(pl.b, "The " + names(pl.g.younger))}</div>
       <h3>${t(765)} Lunch together</h3><p>${lunchLine(pl.lunch)}</p><h3>${t(855)} Afternoon</h3><p>${kids.some(k => k.age < 3) ? "Home for the little one's nap." : "Swap places, or head home."}</p>
-      <h3>What it costs</h3><p>${esc(pl.a.p[1])}: ${money(cost(pl.a.p))}. ${esc(pl.b.p[1])}: ${money(cost(pl.b.p))}.</p>
+      <h3>What it costs</h3><p>${esc(pl.a.p[1])}: ${pr(pl.a.p)}. ${esc(pl.b.p[1])}: ${pr(pl.b.p)}.</p>
       <h3>What to bring</h3><ul class="carry">${bring([pl.a.p, pl.b.p], Q).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`);
   }
   // ---- parents' reviews and ideas. Demo: kept in this browser only until the site has hosting (CLAUDE.md parked item).
