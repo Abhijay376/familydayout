@@ -1,0 +1,21 @@
+# Family Day Out
+
+> Free guide to days out with kids across Victoria, Australia: about 25,000 playgrounds, parks, beaches, pools, trails and libraries, plus a day planner and what's on for families. Made by a small, independent team of Melbourne parents. Facts are taken from official pages, government open data and OpenStreetMap, with sources and check dates on every page.
+
+## Key pages
+- [Day planner](https://www.familydayout.com.au/plan/): builds a family day out by kids' ages, suburb or postcode, weather and drive time
+- [What's on for families](https://www.familydayout.com.au/events/): Christmas, summer and school holiday events by area, type and weekend
+- [Playgrounds with toilets in Victoria](https://www.familydayout.com.au/vic/playgrounds-with-toilets/): original analysis of 6,267 playgrounds against the National Public Toilet Map, every council compared
+- [Best playgrounds by region](https://www.familydayout.com.au/vic/best-playgrounds/)
+- [Free things to do with kids by region](https://www.familydayout.com.au/vic/free-things-to-do/)
+- [Splash parks in Victoria](https://www.familydayout.com.au/vic/splash-parks/)
+- [Summer school holidays guide 2026-27](https://www.familydayout.com.au/vic/summer-school-holidays/)
+- [New Year's Eve family fireworks](https://www.familydayout.com.au/vic/new-years-eve-fireworks/)
+- [Holiday parks in Victoria (every BIG4 park)](https://www.familydayout.com.au/blog/holiday-parks/)
+- [Kids Hub: car games and scavenger hunts](https://www.familydayout.com.au/kids/)
+- [Places by suburb and council](https://www.familydayout.com.au/vic/)
+
+## About and trust
+- [About Family Day Out](https://www.familydayout.com.au/about/)
+- [How we check](https://www.familydayout.com.au/how-we-check/)
+- [Editorial policy](https://www.familydayout.com.au/editorial-policy/)
