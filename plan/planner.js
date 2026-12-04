@@ -158,7 +158,7 @@
   const CUI = {cafe: /cafe|coffee|bakery|breakfast/, pizza: /pizza|italian/, fish: /fish|seafood/, burger: /burger|chicken/,
     asian: /chinese|japanese|thai|vietnamese|sushi|asian|korean|malaysian|indian|noodle|dumpling/};
   const TODDLER_OK = /cafe|coffee|bakery|breakfast|fish|burger|chicken|sandwich|family/;
-  const cuiName = c => !c ? "Café or restaurant" : /coffee|cafe/.test(c) ? "Café" : c.split(";")[0].replace(/_/g, " ").replace(/^./, x => x.toUpperCase());
+  const cuiName = c => !c ? "Cafe or restaurant" : /coffee|cafe/.test(c) ? "Cafe" : c.split(";")[0].replace(/_/g, " ").replace(/^./, x => x.toUpperCase());
   function lunchAt(points, Q) {
     if (Q.lunch === "picnic") return null;
     const youngest = Q.teen ? 15 : Math.min(...kids.map(k => k.age));
@@ -169,7 +169,7 @@
     const pick = near[0];
     if (!pick) return {none: true};
     pick.why = pick.ok ? (youngest < 5 ? "easy with little ones" : "suits the whole family")
-      : `fine for the older kids; with a ${youngest}-year-old a café or fish and chips may be easier`;
+      : `fine for the older kids; with a ${youngest}-year-old a cafe or fish and chips may be easier`;
     return pick;
   }
   const lunchLine = l => !l ? "Pack a picnic and eat at the park." : l.none ? "Nothing of that kind close by in our data, so pack a picnic."
