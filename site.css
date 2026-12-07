@@ -124,3 +124,18 @@ dialog::backdrop{background:rgba(10,20,35,.55)}.dlg{padding:22px}.dlg h3{margin:
 
 .quickfacts{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin:8px 0 18px}.quickfacts h2{font-size:1.1rem;margin:0 0 8px}.quickfacts dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}.quickfacts dt{color:var(--muted);font-weight:600}.quickfacts dd{margin:0}
 .placephoto{margin:12px 0 18px}.placephoto img{width:100%;max-width:800px;height:auto;aspect-ratio:auto;border-radius:14px;display:block}.placephoto figcaption{font-size:.75rem;color:var(--muted);margin-top:4px}
+
+/* kdo-infographic-css: category photo and at-a-glance card on place pages */
+.catimg{margin:1rem 0 .5rem}.catimg img{width:100%;height:22rem;object-fit:cover;display:block;border-radius:16px}
+.catimg figcaption{font-size:.72rem;color:#6b7280;margin-top:.3rem}
+.ig-card{max-width:46rem;margin:1.25rem auto 2rem;background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:18px;padding:1.3rem 1.4rem;box-shadow:0 8px 26px rgba(0,0,0,.08);text-align:center;color:#1d2433}
+.ig-kicker{margin:0;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#a16207;font-weight:700}
+.ig-name{margin:.15rem 0 .35rem;font-size:1.5rem;font-weight:700;line-height:1.2}
+.ig-text{margin:0 auto 1rem;max-width:36rem;font-size:.95rem;color:#3d4554}
+.ig-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:0}
+.ig-tile{flex:1 1 9.5rem;max-width:13rem;background:#f4f6fa;border-radius:12px;padding:.6rem .6rem .7rem}
+.ig-tile.good{background:#e7f6ec}.ig-tile.warn{background:#fdf0e1}
+.ig-ic{display:block;font-size:1.35rem;line-height:1}.ig-tile dt{font-size:.74rem;color:#6b7280;margin-top:.2rem}.ig-tile dd{margin:.1rem 0 0;font-weight:700;font-size:.95rem}
+@media(max-width:40rem){.catimg img{height:14rem}.ig-card{padding:1rem}.ig-tile{flex-basis:8rem}}
+.ig-sub{margin:1rem 0 .4rem;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;font-weight:700}
+.ig-chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin:0;padding:0}.ig-chips li{background:#fff6d1;border-radius:999px;padding:.3rem .75rem;font-size:.88rem;font-weight:600}
