@@ -139,3 +139,4 @@ dialog::backdrop{background:rgba(10,20,35,.55)}.dlg{padding:22px}.dlg h3{margin:
 @media(max-width:40rem){.catimg img{height:14rem}.ig-card{padding:1rem}.ig-tile{flex-basis:8rem}}
 .ig-sub{margin:1rem 0 .4rem;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;font-weight:700}
 .ig-chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin:0;padding:0}.ig-chips li{background:#fff6d1;border-radius:999px;padding:.3rem .75rem;font-size:.88rem;font-weight:600}
+.parents-ask{margin:2rem 0;padding:1.2rem 1.3rem;background:#f6f8fb;border-radius:16px}.parents-ask h2{margin-top:0}.parents-ask .meta a{color:inherit}
