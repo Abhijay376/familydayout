@@ -7,11 +7,11 @@ e=lambda x:html.escape(x,quote=False)
 s=open(f).read()
 s=re.sub(r'<!--kdo-lyv-->.*?<!--/kdo-lyv-->','',s,flags=re.S)
 total=len(D); subs=len([d for d in glob.glob(R+'/vic/*/') if not d.rstrip('/').endswith('-council')])
-title='List Your Kids or Family Business Free in Victoria | Family Day Out'
-desc=f'List your kids or family business free on Family Day Out, Victoria\'s family day-out directory ({total:,} places, {subs:,} suburbs). Show up first in your suburb, from $9 a month.'
+title='List Your Business Free on Victoria\'s Kids and Family Directory | Family Day Out'
+desc=f'List your business free on Family Day Out, Victoria\'s kids and family directory ({total:,} places, {subs:,} suburbs). Show up first in your suburb, from $9 a month.'
 s=re.sub(r'<title>.*?</title>',f'<title>{e(title)}</title>',s,1)
 s=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{html.escape(desc)}">',s,1)
-s=s.replace('<h1>List your business on Family Day Out</h1>','<h1>List your kids or family business in Victoria, free</h1>',1)
+s=re.sub(r'<h1>List your [^<]*</h1>','<h1>List your business for families in Victoria, free</h1>',s,count=1)
 s=re.sub(r'<p class="lede">.*?</p>',f'<p class="lede">Get found by Victorian parents planning a day out with their kids. Family Day Out already lists <b>{total:,}</b> places across <b>{subs:,}</b> suburbs: play centres, cafes, pools, farms, museums, holiday parks, classes and school holiday programs. Listing is free and takes about 5 minutes.</p>',s,1,flags=re.S)
 s=s.replace('We list about 25,000 places across Victoria',f'We list about {total//1000*1000:,} places across Victoria')
 # --- where your listing shows (after why3)
