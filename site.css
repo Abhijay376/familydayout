@@ -141,3 +141,5 @@ dialog::backdrop{background:rgba(10,20,35,.55)}.dlg{padding:22px}.dlg h3{margin:
 .ig-chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin:0;padding:0}.ig-chips li{background:#fff6d1;border-radius:999px;padding:.3rem .75rem;font-size:.88rem;font-weight:600}
 .parents-ask{margin:2rem 0;padding:1.2rem 1.3rem;background:#f6f8fb;border-radius:16px}.parents-ask h2{margin-top:0}.parents-ask .meta a{color:inherit}
 .fromthebiz blockquote{margin:.5rem 0;padding:.8rem 1rem;border-left:4px solid #f5c518;background:#fffbea;border-radius:8px}.fromthebiz blockquote p{margin:0}
+
+.claimed{border:2px solid var(--great);border-radius:16px;padding:12px 14px;margin:14px 0;background:var(--surface)}.claimed h2{margin:0 0 8px;font-size:1.1rem}.claimed .cards{margin:0}.b-claimed{background:var(--great);color:#fff}
