@@ -20,7 +20,14 @@ sec=('<!--kdo-dir--><section class="prose" style="max-width:none"><h2>Kids and f
 s=s.replace('<section id="story" class="prose">',sec+'<section id="story" class="prose">',1); open(f,'w').write(s)
 # list-your-venue: industry links
 f=R+'/list-your-venue/index.html';s=clean(open(f).read())
-links=('<!--kdo-dir--><h2>List by industry</h2><ul class="chips">'+''.join(f'<li><a class="chip" href="{sl}/">{html.escape(t)}</a></li>' for sl,t in list(CAT.values())+NEW)+'</ul><!--/kdo-dir-->')
+LOOK={"cafes-restaurants":"High chairs, kids' menu, play corner, pram space","indoor-play-centres":"Ages, session times, grip socks, toddler area, cafe","climbing-gyms":"Kids' sessions, ages, parties, holiday classes",
+ "cinemas":"Kids' and baby sessions, sensory-friendly screenings, prices","zoos-farms-wildlife-parks":"Feeding times, prices, prams, food, holiday events","museums-galleries":"Hands-on spaces, kids' trails, free entry, holiday programs",
+ "pools-water-parks":"Hours, entry prices, toddler pool, lessons, shade","shopping-centres":"Play areas, parents' rooms, holiday events, parking","holiday-parks":"Pools, jumping pillows, cabins, kids' club",
+ "swim-schools":"Lesson levels, class times, prices, trial lessons","party-venues-entertainers":"Party packages, prices, ages, areas you travel to","kids-classes-activities":"Ages, term times, prices, free trials","school-holiday-programs":"Dates, ages, daily activities, CCS, booking"}
+cntslug={CAT[k][0]:v for k,v in counts.items()}
+links=('<!--kdo-dir--><h2>List by industry</h2><p>Pick your industry to see what parents look for and what your listing can show.</p><div class="tblwrap"><table class="plans"><thead><tr><th>Industry</th><th>What parents look for</th><th>Listed now</th></tr></thead><tbody>'
+  +''.join(f'<tr><th scope="row"><a href="{sl}/">{html.escape(t)}</a></th><td>{html.escape(LOOK.get(sl,""))}</td><td>{(f"{cntslug[sl]:,}" if cntslug.get(sl) else "Be the first")}</td></tr>' for sl,t in list(CAT.values())+NEW)
+  +'</tbody></table></div><!--/kdo-dir-->')
 s=s.replace('<h2>Compare the plans</h2>',links+'<h2>Compare the plans</h2>',1); open(f,'w').write(s)
 # register form: more options + preselect from ?type=
 f=R+'/register-your-business/index.html';s=open(f).read()
