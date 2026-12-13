@@ -57,7 +57,7 @@ main=('<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><span><a hr
 # app
 '<section id="app" class="hidden"><p class="meta">Signed in as <b id="who"></b> · <a href="#" id="signout">Sign out</a> · '
 f'<a href="{PORTAL}" target="_blank" rel="noopener nofollow">Manage my subscription</a></p>'
-'<div id="list"></div><p><button class="plan-btn" id="addBtn">Add a listing</button></p>'
+'<section id="admin" class="card2 hidden"><h2>Admin</h2><p class="meta">Only you see this. Every change here emails the business automatically (and BCCs you).</p>''<p class="btns" id="adTabs"><button class="btn2" data-f="check">To check</button> <button class="btn2" data-f="all">All listings</button> <button class="btn2" data-f="live">Live</button> <button class="btn2" data-f="paid">Paid</button> <button class="btn2" data-f="users">Accounts</button></p>''<div id="adList"></div></section>''<h2 id="myHead" class="hidden">My listings</h2>'+'<div id="list"></div><p><button class="plan-btn" id="addBtn">Add a listing</button></p>'
 '<section id="editor" class="card2 hidden"><h2 id="edTitle">Your listing</h2><div id="statusBox"></div>'
 '<div class="row"><div><label for="f_name">Business name *</label><input id="f_name" type="text" maxlength="120"></div>'
 '<div><label for="f_website">Website</label><input id="f_website" type="url" placeholder="https://"></div></div>'
@@ -118,12 +118,40 @@ function show(){if(!user){$('auth').classList.remove('hidden');$('app').classLis
 var ST={draft:['Draft',''],review:['Under review','warn'],live:['Live','ok'],changes:['Changes needed','bad'],hidden:['Hidden',''],cancelled:['Cancelled','bad']};
 var PAY={none:['No paid plan',''],active:['Active','ok'],past_due:['Payment failed','bad'],cancelled:['Cancelled','bad']};
 function pill(m,k){var x=m[k]||[k,''];return '<span class="pill '+x[1]+'">'+esc(x[0])+'</span>'}
-async function load(){var r=await SB.from('listings').select('*').order('created_at');if(r.error){msg(r.error.message);return}
+async function load(){adminInit();var r=await SB.from('listings').select('*').eq('owner',user.id).order('created_at');if(r.error){msg(r.error.message);return}
  var h='';(r.data||[]).forEach(function(x){h+='<div class="card2"><b>'+esc(x.name)+'</b> · '+esc(x.suburb||'')+'<br>'+pill(ST,x.status)+' '+
   (x.verified==='yes'?'<span class="pill ok">✔ Verified</span>':'<span class="pill">Not verified</span>')+' <span class="pill">'+x.plan.charAt(0).toUpperCase()+x.plan.slice(1)+' plan</span> '+(x.plan!=='free'?pill(PAY,x.payment):'')+
   (x.score!=null?' <span class="pill">Score '+x.score+'%</span>':'')+'<p><button class="btn2" data-id="'+x.id+'">Edit</button></p></div>'});
  $('list').innerHTML=h||'<p>You have no listings yet. Click <b>Add a listing</b> to start. It\'s free.</p>';
  window._ls=r.data||[];[].forEach.call($('list').querySelectorAll('button[data-id]'),function(b){b.onclick=function(){edit(window._ls.find(function(z){return z.id===b.dataset.id}))}})}
+
+// ---- admin (RLS lets admins read and update everything)
+var isAdmin=null,adF='check',AD={l:[],u:{}};
+async function adminInit(){if(isAdmin===null){var r=await SB.from('profiles').select('is_admin').eq('id',user.id).maybeSingle();isAdmin=!!(r.data&&r.data.is_admin);
+  if(isAdmin){$('admin').classList.remove('hidden');$('myHead').classList.remove('hidden');[].forEach.call($('adTabs').querySelectorAll('button'),function(b){b.onclick=function(){adF=b.dataset.f;adRender()}})}}
+ if(isAdmin)adLoad()}
+async function adLoad(){var a=await SB.from('listings').select('*').order('updated_at',{ascending:false});var u=await SB.from('profiles').select('id,email,created_at,is_admin').order('created_at',{ascending:false});
+ AD.l=a.data||[];AD.ul=u.data||[];AD.u={};AD.ul.forEach(function(x){AD.u[x.id]=x});adRender()}
+function adRender(){[].forEach.call($('adTabs').querySelectorAll('button'),function(b){b.className=b.dataset.f===adF?'plan-btn':'btn2'});
+ if(adF==='users'){$('adList').innerHTML='<p class="meta">'+AD.ul.length+' accounts</p>'+AD.ul.map(function(x){var n=AD.l.filter(function(l){return l.owner===x.id}).length;
+   return '<div class="card2"><b>'+esc(x.email)+'</b>'+(x.is_admin?' <span class="pill ok">Admin</span>':'')+'<br><span class="meta">Joined '+new Date(x.created_at).toLocaleDateString('en-AU')+' · '+n+' listing'+(n===1?'':'s')+'</span></div>'}).join('');return}
+ var L=AD.l.filter(function(x){return adF==='all'||(adF==='check'&&(x.needs_review||x.status==='review'))||(adF==='live'&&x.status==='live')||(adF==='paid'&&x.plan!=='free')});
+ $('adList').innerHTML=(L.length?'':'<p>Nothing here.</p>')+L.map(function(x){var o=AD.u[x.owner]||{};
+  return '<div class="card2"><b>'+esc(x.name)+'</b> · '+esc(x.suburb||'')+' · '+esc(INDN[x.industry]||x.industry||'')+'<br>'+pill(ST,x.status)+(x.needs_review?' <span class="pill warn">Edited, to check</span>':'')+' '+
+   (x.verified==='yes'?'<span class="pill ok">✔ Verified</span>':'<span class="pill">Not verified</span>')+' <span class="pill">'+x.plan+'</span> '+(x.plan!=='free'?pill(PAY,x.payment):'')+(x.score!=null?' <span class="pill">Score '+x.score+'%</span>':'')+
+   '<p class="meta">Owner: '+esc(o.email||'?')+' · updated '+new Date(x.updated_at).toLocaleString('en-AU')+(x.website?' · <a href="'+esc(x.website)+'" target="_blank" rel="noopener nofollow">website</a>':'')+(x.status==='live'?' · <a href="../business/?id='+x.id+'" target="_blank">view page</a>':'')+'</p>'+
+   (x.description?'<p>'+esc(x.description.slice(0,300))+(x.description.length>300?'…':'')+'</p>':'<p class="meta">No description.</p>')+
+   (x.review_notes?'<p class="meta"><b>Notes:</b> '+esc(x.review_notes)+'</p>':'')+
+   '<p class="btns"><button class="plan-btn" data-a="live" data-id="'+x.id+'">Approve</button> <button class="btn2" data-a="changes" data-id="'+x.id+'">Needs changes</button> '+
+   '<button class="btn2" data-a="verify" data-id="'+x.id+'">'+(x.verified==='yes'?'Unverify':'Verify')+'</button> <button class="btn2" data-a="hidden" data-id="'+x.id+'">Hide</button> <button class="btn2" data-a="edit" data-id="'+x.id+'">Edit</button></p></div>'}).join('');
+ [].forEach.call($('adList').querySelectorAll('button[data-a]'),function(b){b.onclick=function(){adAct(b.dataset.a,b.dataset.id)}})}
+async function adAct(a,id){var x=AD.l.find(function(z){return z.id===id});if(!x)return;var d;
+ if(a==='edit'){edit(x);return}
+ if(a==='live')d={status:'live',needs_review:false,reviewed_at:new Date().toISOString()};
+ if(a==='hidden'){if(!confirm('Hide '+x.name+' from the site?'))return;d={status:'hidden',needs_review:false}}
+ if(a==='verify')d={verified:x.verified==='yes'?'no':'yes'};
+ if(a==='changes'){var n=prompt('What should '+x.name+' change? This goes in the email to them.',x.review_notes||'');if(!n)return;d={status:'changes',review_notes:n,needs_review:false,reviewed_at:new Date().toISOString()}}
+ var r=await SB.from('listings').update(d).eq('id',id);msg(r.error?r.error.message:'Done: '+x.name+(a==='live'?' is live. The business has been emailed.':a==='changes'?' was sent your notes by email.':'.'),!r.error);adLoad()}
 var subs=[],photos=[];
 function renderSubs(){var lim=LIM[(cur&&cur.plan)||'free'].s;$('subLimit').textContent='('+subs.length+' of '+lim+')';
  $('subTags').innerHTML=subs.map(function(s,i){return '<span>'+esc(SUBN[s]||s)+'<button data-i="'+i+'" aria-label="Remove">×</button></span>'}).join('');

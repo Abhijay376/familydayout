@@ -1,0 +1,58 @@
+# /business/?id=<listing id>: public page for listings added in the business dashboard (live listings only).
+import re,os,json
+R='/home/claude/fdo-repo'
+SB_URL='https://xacvwrgykbwreasmqjxg.supabase.co'; SB_KEY='sb_publishable_dgNNat2KvYjc0-pOOemSrg_El-kKDIk'
+IND=json.loads(re.search(r'INDNAME=(\{.*?\})\n',open('/home/claude/tools/build_dashboard.py').read(),re.S).group(1)) if False else None
+s=open(R+'/contact/index.html',encoding='utf-8').read()
+head=s[:s.find('<body')]
+head=re.sub(r'<title>.*?</title>','<title>Local business | Family Day Out</title>',head,flags=re.S)
+head=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="A local business for families on Family Day Out: what they offer, where they are and how to book.">',head)
+head=re.sub(r'<link rel="canonical" href="[^"]*">','<link rel="canonical" href="https://www.familydayout.com.au/business/">',head)
+head=re.sub(r'<script type="application/ld\+json">.*?</script>','',head,flags=re.S)
+body=s[s.find('<body'):s.find('<div class="wrap">\n<main>')]
+foot=s[s.find('</main></div>'):]
+CSS='<style>.biz-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:12px 0}.biz-photos img{width:100%;height:140px;object-fit:cover;border-radius:12px}.biz-facts{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:14px 0}.biz-facts dt{font-weight:700;margin-top:8px}.biz-facts dd{margin:2px 0 0;white-space:pre-line}</style>'
+main=('<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb" id="crumbs"><span><a href="../business-directory/">Business directory</a></span></nav>'
+ '<main><div class="prose" id="biz"><h1>Loading…</h1></div></main></div>')
+INDN={"indoor-play-centres":"Indoor play","cafes-restaurants":"Cafes and restaurants","swim-schools":"Swim schools","pools-water-parks":"Pools and water parks",
+ "kids-classes-activities":"Kids classes","school-holiday-programs":"School holiday programs","party-venues-entertainers":"Party venues and entertainers",
+ "zoos-farms-wildlife-parks":"Zoos, farms and wildlife parks","museums-galleries":"Museums and galleries","climbing-gyms":"Climbing gyms","cinemas":"Cinemas",
+ "shopping-centres":"Shopping centres","holiday-parks":"Holiday parks","other":"Other"}
+JS=r'''<script>(function(){var U=%U%,K=%K%,IN=%IN%,el=document.getElementById('biz');
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function safe(u){return /^https?:\/\//i.test(u||'')?u:''}
+var id=new URLSearchParams(location.search).get('id')||'';
+function none(){el.innerHTML='<h1>Listing not found</h1><p>This listing isn\'t live right now. <a href="../business-directory/">Browse the business directory</a>.</p>';var m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.appendChild(m)}
+if(!/^[0-9a-f-]{36}$/i.test(id)){none();return}
+fetch(U+'/rest/v1/public_listings?id=eq.'+id+'&select=*',{headers:{apikey:K,Authorization:'Bearer '+K}}).then(function(r){return r.ok?r.json():[]}).then(function(a){
+ var x=a&&a[0];if(!x){none();return}
+ var cat=IN[x.industry]||'',rel=x.sponsored?'sponsored noopener':'nofollow noopener';
+ document.title=x.name+(x.suburb?' in '+x.suburb:'')+' | Family Day Out';
+ var d=document.querySelector('meta[name=description]');if(d)d.content=(x.description||x.name).slice(0,155);
+ var c=document.querySelector('link[rel=canonical]');if(c)c.href='https://www.familydayout.com.au/business/?id='+x.id;
+ document.getElementById('crumbs').innerHTML='<span><a href="../business-directory/">Business directory</a></span>'+(cat&&x.industry!=='other'?'<span><a href="../business-directory/'+esc(x.industry)+'/">'+esc(cat)+'</a></span>':'')+'<span>'+esc(x.name)+'</span>';
+ var h='<h1>'+esc(x.name)+'</h1><p class="meta">'+esc([x.subcategory||cat,x.suburb].filter(Boolean).join(' · '))+'</p><p>'+
+  (x.sponsored?'<span class="badge b-spons">Sponsored</span> ':'')+(x.verified==='yes'?'<span class="badge b-claimed">✔ Verified</span> ':'')+'<span class="badge b-official">Details from the business</span></p>';
+ var ph=(x.photos||[]).filter(safe);if(ph.length)h+='<div class="biz-photos">'+ph.map(function(p){return '<img src="'+esc(p)+'" alt="'+esc(x.name)+'" loading="lazy">'}).join('')+'</div>';
+ if(x.description)h+='<p style="white-space:pre-line">'+esc(x.description)+'</p>';
+ var f='';function row(t,v){if(v)f+='<dt>'+t+'</dt><dd>'+v+'</dd>'}
+ row('Address',esc(x.address));row('Suburb',x.suburb_slug?'<a href="../vic/'+esc(x.suburb_slug)+'/">'+esc(x.suburb)+'</a>':esc(x.suburb));
+ row('Opening hours',esc(x.hours));row('Prices',esc(x.prices));row('Phone',x.phone?'<a href="tel:'+esc(String(x.phone).replace(/[^0-9+]/g,''))+'">'+esc(x.phone)+'</a>':'');
+ row('Email',x.email?'<a href="mailto:'+esc(x.email)+'">'+esc(x.email)+'</a>':'');
+ if(f)h+='<dl class="biz-facts">'+f+'</dl>';
+ var b='';if(safe(x.booking_url))b+='<a class="plan-btn" href="'+esc(x.booking_url)+'" rel="'+rel+'" target="_blank">Book now</a> ';
+ if(safe(x.website))b+='<a class="ghost" href="'+esc(x.website)+'" rel="'+rel+'" target="_blank">Visit website</a>';
+ if(b)h+='<div class="btns">'+b+'</div>';
+ h+='<p class="meta">Details supplied by the business and checked by Family Day Out. Always check opening hours and prices before you go.'+
+  (x.suburb_slug?' More <a href="../vic/'+esc(x.suburb_slug)+'/">things to do with kids in '+esc(x.suburb)+'</a>.':'')+' Own this business? <a href="../dashboard/">Log in to update it</a>.</p>';
+ el.innerHTML=h;
+ var ld={"@context":"https://schema.org","@type":"LocalBusiness","name":x.name,"description":x.description||undefined,"url":location.href,
+  "address":x.address?{"@type":"PostalAddress","streetAddress":x.address,"addressLocality":x.suburb,"addressRegion":"VIC","addressCountry":"AU"}:undefined,
+  "image":ph.length?ph:undefined,"telephone":x.phone||undefined,"sameAs":safe(x.website)?[x.website]:undefined};
+ var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify(ld);document.head.appendChild(s)
+}).catch(none)})();</script>'''
+JS=JS.replace('%U%',json.dumps(SB_URL)).replace('%K%',json.dumps(SB_KEY)).replace('%IN%',json.dumps(INDN))
+os.makedirs(R+'/business',exist_ok=True)
+page=head.replace('</head>',CSS+'</head>',1)+body+main+'\n'+foot.replace('</body>',JS+'</body>',1)
+open(R+'/business/index.html','w',encoding='utf-8').write(page)
+print(len(page))
