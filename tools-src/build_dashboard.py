@@ -77,7 +77,16 @@ f'<a href="{PORTAL}" target="_blank" rel="noopener nofollow">Manage my subscript
 '<div class="tags" id="subTags"></div><input id="f_addsub" type="text" list="subList" placeholder="Add a suburb"> '
 '<label><input id="f_dfm" type="checkbox"> Do it for me: build my listing from my website</label>'
 '<p class="btns"><button class="plan-btn" id="saveBtn">Save listing</button> <button class="btn2" id="closeEd" type="button">Close</button> <button class="btn2" id="hideBtn" type="button">Hide my listing</button></p>'
-'<div id="payBox" class="card2"></div></section></section>'
+'<div id="payBox" class="card2"></div><div id="toolsBox" class="card2 hidden"></div></section>'
+'<section id="evBox" class="card2 hidden"><h2>Your events on What\'s on</h2><p class="meta" id="evLimit"></p><div id="evList"></div>'
+'<div id="evForm" class="hidden"><h3 id="evTitle">Add an event</h3><label for="e_title">Event name *</label><input id="e_title" type="text" maxlength="120">'
+'<div class="row"><div><label for="e_start">Start date *</label><input id="e_start" type="date"></div><div><label for="e_end">End date (if more than one day)</label><input id="e_end" type="date"></div></div>'
+'<div class="row"><div><label for="e_times">Times</label><input id="e_times" type="text" maxlength="120" placeholder="e.g. 10am to 2pm"></div><div><label for="e_price">Price</label><input id="e_price" type="text" maxlength="120" placeholder="e.g. $15 a child, adults free"></div></div>'
+'<label for="e_book">Booking link</label><input id="e_book" type="url" placeholder="https://">'
+'<label for="e_desc">What happens? *</label><textarea id="e_desc" maxlength="1200" placeholder="What kids do, the ages it suits, what to bring"></textarea>'
+'<label>Photo</label><div class="photos" id="e_photoView"></div><input id="e_photo" type="file" accept="image/jpeg,image/png,image/webp">'
+'<p class="btns"><button class="plan-btn" id="e_save">Save event</button> <button class="btn2" id="e_cancel" type="button">Cancel</button> <button class="btn2 hidden" id="e_hide" type="button">Remove event</button></p></div>'
+'<p><button class="plan-btn" id="evAdd">Add an event</button></p></section></section>'
 '<datalist id="subList"></datalist>'
 '<p class="meta">Need help? Email <a href="mailto:hello@familydayout.com.au">hello@familydayout.com.au</a>. See our <a href="../terms/">terms</a> and <a href="../privacy/">privacy policy</a>.</p>'
 '</div>')
@@ -86,8 +95,8 @@ JS=r'''<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></scri
 var SB=supabase.createClient(%SBURL%,%SBKEY%),IND=%IND%,INDN=%INDN%,L=%LINKS%,SUBS=[],SUBN={},user=null,cur=null,mode='in';
 var LIM={free:{p:1,s:0},local:{p:10,s:10},regional:{p:20,s:20}};
 var FEAT={free:['Listing page with name, address, description and website link','1 photo','Shown on your suburb and category pages'],
- local:['Everything in Free','Up to 10 photos','Hours, prices, phone, email and booking link','Verified badge (after check)','Sponsored spot on up to 10 suburbs','2 events a month on What\'s on','Monthly views report'],
- regional:['Everything in Local','Up to 20 photos','Sponsored spot on up to 20 suburbs','Featured on suburb pages and home page','Unlimited events','Listing write-up and photo tidy by our team']};
+ local:['Everything in Free','Up to 10 photos','Hours, prices, phone, email and booking link','Verified badge (after check)','Sponsored spot on up to 10 suburbs','2 events a month on What\'s on','QR window poster and website badge'],
+ regional:['Everything in Local','Up to 20 photos','Sponsored spot on up to 20 suburbs','Featured on the home page and listed first on suburb pages','Unlimited events','"Write it for me" description and automatic photo tidy']};
 var BAD=/\b(fuck|shit|cunt|porn|xxx|casino|viagra|crypto|bitcoin|escort|loan shark)\b/i;
 function $(i){return document.getElementById(i)}
 function msg(t,ok){$('msg').innerHTML=t?'<div class="msg '+(ok?'ok':'err')+'">'+t+'</div>':'';if(t)window.scrollTo(0,0)}
@@ -152,6 +161,70 @@ async function adAct(a,id){var x=AD.l.find(function(z){return z.id===id});if(!x)
  if(a==='verify')d={verified:x.verified==='yes'?'no':'yes'};
  if(a==='changes'){var n=prompt('What should '+x.name+' change? This goes in the email to them.',x.review_notes||'');if(!n)return;d={status:'changes',review_notes:n,needs_review:false,reviewed_at:new Date().toISOString()}}
  var r=await SB.from('listings').update(d).eq('id',id);msg(r.error?r.error.message:'Done: '+x.name+(a==='live'?' is live. The business has been emailed.':a==='changes'?' was sent your notes by email.':'.'),!r.error);adLoad()}
+
+// ---- photo tidy: resize to max 1600px, gently brighten dark photos, save as JPEG
+function tidy(file){return new Promise(function(res){if(!/^image\//.test(file.type)){res(file);return}var im=new Image();im.onload=function(){
+  var mx=1600,w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,mx/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
+  var c=document.createElement('canvas');c.width=w;c.height=h;var g=c.getContext('2d');g.drawImage(im,0,0,w,h);
+  try{var d=g.getImageData(0,0,w,h),p=d.data,sum=0,n=0;for(var i=0;i<p.length;i+=64){sum+=0.299*p[i]+0.587*p[i+1]+0.114*p[i+2];n++}var avg=sum/n;
+   var f=avg<110?Math.min(1.35,125/Math.max(avg,40)):1;if(f>1.02){for(var j=0;j<p.length;j+=4){p[j]=Math.min(255,p[j]*f);p[j+1]=Math.min(255,p[j+1]*f);p[j+2]=Math.min(255,p[j+2]*f)}g.putImageData(d,0,0)}}catch(e){}
+  c.toBlob(function(b){res(b||file)},'image/jpeg',0.85);URL.revokeObjectURL(im.src)};im.onerror=function(){res(file)};im.src=URL.createObjectURL(file)})}
+async function upPhoto(file){if(file.size>15728640){msg(file.name+' is too big.');return null}var b=await tidy(file);if(b.size>5242880){msg(file.name+' is still bigger than 5 MB after resizing.');return null}
+ var path=user.id+'/'+Date.now()+'-'+file.name.replace(/\.[a-z0-9]+$/i,'').replace(/[^a-zA-Z0-9]+/g,'-').slice(0,40)+'.jpg';
+ var r=await SB.storage.from('listing-photos').upload(path,b,{contentType:'image/jpeg'});if(r.error){msg(r.error.message);return null}
+ return SB.storage.from('listing-photos').getPublicUrl(path).data.publicUrl}
+function paidActive(x){return x&&(x.plan==='local'||x.plan==='regional')&&x.payment==='active'&&(!x.paid_until||new Date(x.paid_until)>new Date())}
+function pageOf(x){var c=x.claimed_page||'';return /^https:\/\/(www\.)?familydayout\.com\.au\//i.test(c)?c.replace(/^https:\/\/familydayout/i,'https://www.familydayout'):'https://www.familydayout.com.au/business/?id='+x.id}
+// ---- poster, badge, write it for me
+function renderTools(x){var b=$('toolsBox');if(!x||!paidActive(x)||x.status!=='live'){b.classList.add('hidden');b.innerHTML='';return}
+ var url=pageOf(x),h='<h3>Promote your listing</h3><p class="btns"><button class="plan-btn" id="t_poster" type="button">Download my window poster</button></p>'+
+ '<p class="meta">Print it on A4 and put it in your window or on the counter. Parents scan the QR code to see your listing.</p>'+
+ '<label for="t_badge">Website badge: copy this code onto your website</label><textarea id="t_badge" readonly rows="3"></textarea>';
+ if(x.plan==='regional')h+='<h3>Write it for me</h3><p class="meta">We draft a parent-friendly description from your details. Check it, change anything you like, then save.</p><p><button class="btn2" id="t_write" type="button">Write my description</button></p>';
+ b.innerHTML=h;b.classList.remove('hidden');
+ $('t_badge').value='<a href="'+url+'" title="Find us on Family Day Out"><img src="https://www.familydayout.com.au/badge.svg" alt="Find us on Family Day Out" width="200" height="60"></a>';
+ $('t_badge').onclick=function(){this.select()};$('t_poster').onclick=function(){poster(x,url)};if($('t_write'))$('t_write').onclick=function(){writeIt(x)}}
+function qrLib(){return new Promise(function(res,rej){if(window.qrcode){res();return}var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';sc.onload=function(){res()};sc.onerror=rej;document.head.appendChild(sc)})}
+async function poster(x,url){var w=window.open('','_blank');if(!w){msg('Please allow pop-ups to download your poster.');return}
+ try{await qrLib()}catch(e){w.close();msg('Could not make the QR code. Check your internet and try again.');return}
+ var qr=qrcode(0,'M');qr.addData(url);qr.make();var q='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(qr.createSvgTag({cellSize:8,margin:2,scalable:true}));
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Window poster - '+esc(x.name)+'</title><style>@page{size:A4;margin:0}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#1c2a44}'+
+ '.p{width:210mm;height:297mm;box-sizing:border-box;padding:18mm;display:flex;flex-direction:column;align-items:center;text-align:center}.top{background:#1c2a44;color:#fff;width:100%;border-radius:8mm;padding:8mm 0}'+
+ '.logo{display:inline-block;background:#ffc83d;color:#1c2a44;font-weight:bold;padding:2mm 4mm;border-radius:3mm;font-size:12mm}.t{font-size:13mm;font-weight:bold;margin-top:4mm}'+
+ 'h1{font-size:15mm;margin:14mm 0 4mm}.s{font-size:7mm;margin:0 0 10mm}img{width:110mm;height:110mm}.u{font-size:5mm;margin-top:8mm;word-break:break-all}.f{margin-top:auto;font-size:5mm;color:#5b6577}'+
+ '.no{position:fixed;top:10px;right:10px}@media print{.no{display:none}}</style></head><body><button class="no" onclick="print()">Print or save as PDF</button><div class="p"><div class="top"><span class="logo">FDO</span><div class="t">Find us on Family Day Out</div></div>'+
+ '<h1>'+esc(x.name)+'</h1><p class="s">Scan to see our hours, prices, photos and what\'s on</p><img src="'+q+'" alt="QR code"><p class="u">'+esc(url)+'</p><p class="f">Things to do with kids in Victoria · familydayout.com.au</p></div></body></html>');w.document.close()}
+function writeIt(x){var IN2=INDN[x.industry]||'',sub=x.subcategory||IN2,place=x.suburb||'',parts=[];
+ parts.push(x.name+' is a '+(sub?sub.toLowerCase():'family-friendly business')+(place?' in '+place:'')+', made for families with kids.');
+ if(x.description)parts.push(x.description.trim());
+ if(x.hours)parts.push('Opening hours: '+x.hours.trim().replace(/\n+/g,'; ')+'.');
+ if(x.prices)parts.push('Prices: '+x.prices.trim().replace(/\n+/g,'; ')+'.');
+ if(x.address)parts.push('Find us at '+x.address.trim()+(place&&x.address.indexOf(place)<0?', '+place:'')+'.');
+ parts.push(x.booking_url?'Book online before you go to secure your spot.':(x.website?'Visit our website for the latest details.':'Check our details before you visit.'));
+ $('f_desc').value=parts.join(' ').replace(/\s+/g,' ').replace(/\.\./g,'.').slice(0,1500);$('f_desc').focus();msg('We\'ve drafted your description below. Check it, change anything you like, then click Save listing.',true)}
+// ---- events
+var evCur=null,evPhoto=null,evList=[];
+async function loadEvents(x){var box=$('evBox');if(!x||!x.id){box.classList.add('hidden');return}box.classList.remove('hidden');$('evForm').classList.add('hidden');
+ var paid=paidActive(x);$('evAdd').disabled=!paid;
+ $('evLimit').innerHTML=paid?(x.plan==='regional'?'Your Regional plan includes unlimited events.':'Your Local plan includes 2 events a month. Regional has unlimited events.')+' Events show on What\'s on, your suburb page and your listing page.':'Events are part of the Local and Regional plans. Upgrade above to add events.';
+ var r=await SB.from('events').select('*').eq('listing_id',x.id).order('starts_on');evList=r.data||[];
+ var EST={review:['Under review','warn'],live:['Live','ok'],changes:['Changes needed','bad'],hidden:['Removed','']};
+ $('evList').innerHTML=evList.filter(function(e){return e.status!=='hidden'}).map(function(e){return '<div class="card2"><b>'+esc(e.title)+'</b> · '+new Date(e.starts_on+'T00:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'})+
+  (e.ends_on&&e.ends_on!==e.starts_on?' to '+new Date(e.ends_on+'T00:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'}):'')+'<br>'+pill(EST,e.status)+
+  (e.review_notes?'<div class="msg err">'+esc(e.review_notes)+'</div>':'')+(e.status==='live'?' <a href="../event/?id='+e.id+'" target="_blank">view</a>':'')+' <button class="btn2" data-e="'+e.id+'">Edit</button></div>'}).join('')||'<p class="meta">No events yet.</p>';
+ [].forEach.call($('evList').querySelectorAll('button[data-e]'),function(b){b.onclick=function(){evEdit(evList.find(function(z){return z.id===b.dataset.e}))}})}
+function evEdit(e){evCur=e||null;evPhoto=e&&e.photo||null;$('evForm').classList.remove('hidden');$('evTitle').textContent=e?'Edit event':'Add an event';
+ $('e_title').value=e?e.title:'';$('e_start').value=e?e.starts_on:'';$('e_end').value=e&&e.ends_on||'';$('e_times').value=e&&e.times||'';$('e_price').value=e&&e.price||'';
+ $('e_book').value=e&&e.booking_url||'';$('e_desc').value=e&&e.description||'';$('e_hide').classList.toggle('hidden',!e);evPh();$('evForm').scrollIntoView()}
+function evPh(){$('e_photoView').innerHTML=evPhoto?'<img src="'+esc(evPhoto)+'" alt="">':''}
+$('evAdd').onclick=function(){evEdit(null)};$('e_cancel').onclick=function(){$('evForm').classList.add('hidden')};
+$('e_photo').onchange=async function(){var f=this.files[0];if(!f)return;var u=await upPhoto(f);if(u){evPhoto=u;evPh()}this.value=''};
+$('e_hide').onclick=async function(){if(!evCur||!confirm('Remove this event from the site?'))return;var r=await SB.from('events').update({status:'hidden'}).eq('id',evCur.id);msg(r.error?r.error.message:'Event removed.',!r.error);loadEvents(cur)};
+$('e_save').onclick=async function(){var t=$('e_title').value.trim(),st=$('e_start').value,en=$('e_end').value||null;if(!t||!st){msg('Add the event name and start date.');return}
+ var txt=[t,$('e_desc').value,$('e_price').value].join(' ');if(BAD.test(txt)){msg('Please remove words that aren\'t suitable for a family site.');return}
+ var d={title:t,starts_on:st,ends_on:en,times:$('e_times').value.trim()||null,price:$('e_price').value.trim()||null,booking_url:$('e_book').value.trim()||null,description:$('e_desc').value.trim()||null,photo:evPhoto};
+ var r;if(evCur){r=await SB.from('events').update(d).eq('id',evCur.id)}else{d.listing_id=cur.id;d.owner=user.id;r=await SB.from('events').insert(d)}
+ if(r.error){msg(r.error.message);return}msg('Event saved. We check it and email you when it\'s live.',true);loadEvents(cur)};
 var subs=[],photos=[];
 function renderSubs(){var lim=LIM[(cur&&cur.plan)||'free'].s;$('subLimit').textContent='('+subs.length+' of '+lim+')';
  $('subTags').innerHTML=subs.map(function(s,i){return '<span>'+esc(SUBN[s]||s)+'<button data-i="'+i+'" aria-label="Remove">×</button></span>'}).join('');
@@ -163,9 +236,7 @@ function renderPhotos(){var lim=LIM[(cur&&cur.plan)||'free'].p;$('photoLimit').t
 $('f_addsub').onchange=function(){var s=slugOf(this.value);if(!s){msg('Pick a suburb from the list.');return}var lim=LIM[(cur&&cur.plan)||'free'].s;
  if(subs.indexOf(s)<0&&subs.length<lim)subs.push(s);this.value='';msg('');renderSubs()};
 $('f_photo').onchange=async function(){var lim=LIM[(cur&&cur.plan)||'free'].p,files=[].slice.call(this.files);for(var i=0;i<files.length&&photos.length<lim;i++){var f=files[i];
-  if(f.size>5242880){msg(f.name+' is bigger than 5 MB.');continue}var path=user.id+'/'+Date.now()+'-'+f.name.replace(/[^a-zA-Z0-9.]+/g,'-');
-  var r=await SB.storage.from('listing-photos').upload(path,f,{contentType:f.type});if(r.error){msg(r.error.message);continue}
-  photos.push(SB.storage.from('listing-photos').getPublicUrl(path).data.publicUrl)}this.value='';renderPhotos()};
+  var u=await upPhoto(f);if(u)photos.push(u)}this.value='';renderPhotos()};
 function edit(x){cur=x||{plan:'free',status:'draft'};$('editor').classList.remove('hidden');$('edTitle').textContent=x?'Edit '+x.name:'Add a listing';
  $('f_name').value=cur.name||'';$('f_website').value=cur.website||'';si.value=cur.industry||'indoor-play-centres';fillSub(cur.subcategory);
  $('f_suburb').value=cur.suburb||'';$('f_address').value=cur.address||'';$('f_claim').value=cur.claimed_page||'';$('f_desc').value=cur.description||'';
@@ -183,8 +254,8 @@ function edit(x){cur=x||{plan:'free',status:'draft'};$('editor').classList.remov
   ph+='<p><b>Upgrade:</b></p><div class="btns">'+(p==='free'?'<a class="plan-btn" href="'+L.local.month+pe+ref+'">Local $9/month</a> <a class="ghost" href="'+L.local.year+pe+ref+'">Local $90/year</a> ':'')+
   '<a class="plan-btn" href="'+L.regional.month+pe+ref+'">Regional $19/month</a> <a class="ghost" href="'+L.regional.year+pe+ref+'">Regional $190/year</a></div><p class="meta">Your plan switches on automatically after payment.</p>'}
  else if(!x)ph+='<p class="meta">Save your listing first, then you can upgrade.</p>';
- $('payBox').innerHTML=ph;$('editor').scrollIntoView()}
-$('addBtn').onclick=function(){edit(null)};$('closeEd').onclick=function(){$('editor').classList.add('hidden');cur=null};
+ $('payBox').innerHTML=ph;renderTools(x);loadEvents(x);$('editor').scrollIntoView()}
+$('addBtn').onclick=function(){edit(null)};$('closeEd').onclick=function(){$('editor').classList.add('hidden');$('evBox').classList.add('hidden');cur=null};
 $('hideBtn').onclick=async function(){if(!cur||!cur.id)return;if(!confirm('Hide this listing from the site? You can show it again by saving.'))return;
  var r=await SB.from('listings').update({status:'hidden'}).eq('id',cur.id);msg(r.error?r.error.message:'Listing hidden.',!r.error);load()};
 $('saveBtn').onclick=async function(){var name=$('f_name').value.trim(),sub=$('f_suburb').value.trim(),slug=slugOf(sub);

@@ -133,6 +133,47 @@ async function notifyListing(id: string) {
   return done.join(",") || "nothing due";
 }
 
+
+async function notifyEvent(id: string) {
+  const { data: e } = await db.from("events").select("*").eq("id", id).maybeSingle();
+  if (!e) return "no event";
+  const { data: l } = await db.from("listings").select("name,suburb,suburb_slug").eq("id", e.listing_id).maybeSingle();
+  const { data: prof } = await db.from("profiles").select("email").eq("id", e.owner).maybeSingle();
+  const to = prof?.email; if (!to) return "no email";
+  const n = { ...(e.notified || {}) }; const done: string[] = []; const dash = `${SITE}/dashboard/`;
+  const when = new Date(e.starts_on + "T00:00:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  if (e.status === "live" && !n.live) {
+    const links = [A(`${SITE}/event/?id=${e.id}`, "Your event page"), A(`${SITE}/events/`, "What's on")];
+    if (l?.suburb_slug) links.push(A(`${SITE}/vic/${l.suburb_slug}/`, `Things to do with kids in ${l.suburb || "your suburb"}`));
+    if (await send(to, `Your event is live: ${e.title}`, wrap("Your event is live", P(`<b>${esc(e.title)}</b> (${esc(when)}) is now on Family Day Out. Parents can find it here:`) + UL(links) +
+      P("You can edit or add events any time in your dashboard."), ["Manage my events", dash]))) { n.live = new Date().toISOString(); done.push("live"); }
+  }
+  if (e.status === "changes" && e.review_notes && n.changes !== hash(e.review_notes)) {
+    if (await send(to, `A quick change needed: ${e.title}`, wrap("A quick change is needed", P(`Thanks for adding <b>${esc(e.title)}</b>. Before it goes live, please update the following:`) +
+      `<div style="background:#fff3cc;border-radius:10px;padding:12px 14px;margin:0 0 14px">${esc(e.review_notes).replace(/\n/g, "<br>")}</div>` +
+      P("Make the change in your dashboard and save. We'll check it again and email you."), ["Update my event", dash]))) { n.changes = hash(e.review_notes); done.push("changes"); }
+  }
+  if (done.length) await db.from("events").update({ notified: n }).eq("id", id);
+  return done.join(",") || "nothing due";
+}
+
+async function reviewEvents(approved: string[], back: string[], flagged: string[]) {
+  const { data: todo } = await db.from("events").select("*").eq("needs_review", true).in("status", ["review", "live"]);
+  for (const e of todo || []) {
+    const text = [e.title, e.description, e.price, e.times].join(" ");
+    if (BAD.test(text) || ((e.description || "").match(/https?:\/\//g)?.length || 0) > 2) { flagged.push(`Event: ${esc(e.title)} – unsuitable words or too many links. Left for you to check.`); continue; }
+    const missing: string[] = [];
+    if ((e.description || "").trim().length < 20) missing.push("Add a short description: what happens, the ages it suits and anything parents should bring.");
+    if (missing.length && e.status === "review") {
+      await db.from("events").update({ status: "changes", review_notes: missing.join("\n"), needs_review: false }).eq("id", e.id);
+      back.push(`Event: ${esc(e.title)} – ${esc(missing.join(" "))}`);
+    } else {
+      await db.from("events").update({ status: "live", needs_review: false, review_notes: null }).eq("id", e.id);
+      approved.push(`Event: ${esc(e.title)} (${e.starts_on})`);
+    }
+  }
+}
+
 async function daily() {
   const { data: run } = await db.from("job_runs").select("last_run").eq("name", "daily").maybeSingle();
   if (run?.last_run && Date.now() - new Date(run.last_run).getTime() < 20 * 3600e3) return "already ran";
@@ -160,6 +201,7 @@ async function daily() {
       approved.push(`${esc(l.name)} (${esc(l.suburb || "")})${l.status === "live" ? " – edits checked" : " – now live"}`);
     }
   }
+  await reviewEvents(approved, back, flagged);
   const { count: users } = await db.from("profiles").select("id", { count: "exact", head: true }).gte("created_at", since);
   const { data: paid } = await db.from("listings").select("name,plan,payment,suburb").in("plan", ["local", "regional"]);
   const { data: allL } = await db.from("listings").select("status");
@@ -182,6 +224,7 @@ Deno.serve(async (req) => {
   try {
     if (b.daily) return new Response(await daily());
     if (b.id && UUID.test(b.id)) return new Response(await notifyListing(b.id));
+    if (b.event_id && UUID.test(b.event_id)) return new Response(await notifyEvent(b.event_id));
     return new Response("nothing to do", { status: 400 });
   } catch (e) { console.log(e); return new Response("error", { status: 500 }); }
 });
