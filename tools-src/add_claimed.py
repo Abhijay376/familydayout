@@ -59,7 +59,7 @@ for rel,items in place.items():
     if rel.startswith('business-directory/'):
         s=s.replace('<h2>Listed now</h2>',block(items,p,'Claimed by the owner')+'<h2>Listed now</h2>',1)
     elif re.fullmatch(r'vic/[^/]+/index.html',rel):
-        s=re.sub(r'(<main><h1>.*?</h1>\s*<p class="meta">.*?</p>)',lambda m:m.group(1)+block(items,p,'Local businesses'),s,count=1,flags=re.S)
+        s=re.sub(r'(<main><h1>.*?</h1>\s*<p class="meta">.*?</p>(?:<!--kdo-spons-->.*?<!--/kdo-spons-->)?)',lambda m:m.group(1)+block(items,p,'Local businesses'),s,count=1,flags=re.S)
         cats=[]
         for c,_ in items:
             if c['directory'] not in cats: cats.append(c['directory']); 
