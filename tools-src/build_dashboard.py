@@ -100,9 +100,11 @@ si.onchange=function(){fillSub()};fillSub();
 // ---- auth
 $('toggleAuth').onclick=function(){mode=mode==='in'?'up':'in';$('authTitle').textContent=mode==='in'?'Sign in':'Create your free account';
  $('authBtn').textContent=mode==='in'?'Sign in':'Create account';$('toggleAuth').textContent=mode==='in'?'Create an account':'I already have an account';$('pw').autocomplete=mode==='in'?'current-password':'new-password'};
-$('authBtn').onclick=async function(){var e=$('em').value.trim(),p=$('pw').value;if(!e||p.length<8){msg('Enter your email and a password of 8 or more characters.');return}
- var r=mode==='in'?await SB.auth.signInWithPassword({email:e,password:p}):await SB.auth.signUp({email:e,password:p,options:{emailRedirectTo:location.origin+'/dashboard/'}});
- if(r.error){msg(r.error.message);return}
+$('authBtn').onclick=async function(){var e=$('em').value.trim(),p=$('pw').value,b=$('authBtn');if(b.disabled)return;if(!e||p.length<8){msg('Enter your email and a password of 8 or more characters.');return}
+ var lbl=b.textContent;b.disabled=true;b.textContent='Please wait…';msg('');
+ var r;try{r=mode==='in'?await SB.auth.signInWithPassword({email:e,password:p}):await SB.auth.signUp({email:e,password:p,options:{emailRedirectTo:location.origin+'/dashboard/'}})}catch(x){r={error:{message:'Could not connect. Check your internet and try again.'}}}
+ b.disabled=false;b.textContent=lbl;
+ if(r.error){var m=r.error.message||'';if(/after \d+ seconds|rate limit/i.test(m))m='We already sent you an email. Please check your inbox (and spam folder). You can try again in a minute.';else if(/Email not confirmed/i.test(m))m='Please confirm your email first: click the link in the email we sent you (check spam too).';else if(/Invalid login/i.test(m))m='That email and password don\'t match. Try again or click Forgot password.';msg(m);return}
  if(mode==='up'&&!r.data.session){msg('Check your email and click the link to confirm your account, then sign in.',true);return}};
 $('forgot').onclick=async function(ev){ev.preventDefault();var e=$('em').value.trim();if(!e){msg('Type your email above first, then click Forgot password.');return}
  var r=await SB.auth.resetPasswordForEmail(e,{redirectTo:location.origin+'/dashboard/?reset=1'});msg(r.error?r.error.message:'If that email has an account, we\'ve sent a link to reset your password.',!r.error)};
