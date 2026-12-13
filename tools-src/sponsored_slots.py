@@ -11,17 +11,18 @@ LISTS={'cafes':['cafes-restaurants'],'pools':['pools-water-parks','swim-schools'
  'toddlers':['indoor-play-centres','kids-classes-activities','swim-schools'],'teens':['climbing-gyms','cinemas','indoor-play-centres']}
 JS=r"""(function(){var el=document.getElementById('kdo-spons');if(!el||!window.fetch)return;
 var U=%URL%,K=%KEY%,s=el.getAttribute('data-s')||'',ind=el.getAttribute('data-i')||'',p=el.getAttribute('data-p')||'/';
-var q='select=id,name,subcategory,suburb,suburb_slug,description,photos,verified,plan,sponsored&order=sponsored.desc,plan.desc,updated_at.desc&limit=24';
+var q='select=id,name,claimed_page,subcategory,suburb,suburb_slug,description,photos,verified,plan,sponsored&order=sponsored.desc,plan.desc,updated_at.desc&limit=24';
 if(s)q+='&or=(sponsor_suburbs.cs.{'+encodeURIComponent(s)+'},suburb_slug.eq.'+encodeURIComponent(s)+')';
 if(ind)q+='&industry=in.('+encodeURIComponent(ind)+')';
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function safe(u){return /^https?:\/\//i.test(u||'')?u:''}
-function card(x){var link=p+'business/?id='+x.id,img=(x.photos&&x.photos[0]&&safe(x.photos[0]))?'<img class="sp-img" src="'+esc(x.photos[0])+'" alt="'+esc(x.name)+'" loading="lazy">':'';
+function own(u){return /^https:\/\/(www\.)?familydayout\.com\.au\//i.test(u||'')?u.replace(/^https:\/\/(www\.)?familydayout\.com\.au\//i,p):''}
+function card(x){var link=own(x.claimed_page)||p+'business/?id='+x.id,img=(x.photos&&x.photos[0]&&safe(x.photos[0]))?'<img class="sp-img" src="'+esc(x.photos[0])+'" alt="'+esc(x.name)+'" loading="lazy">':'';
   var d=(x.description||'');if(d.length>170)d=d.slice(0,167).replace(/\s+\S*$/,'')+'…';
   return '<li class="card sp-card">'+img+(x.sponsored?'<span class="badge b-spons">Sponsored</span> ':'')+(x.verified==='yes'?'<span class="badge b-claimed">✔ Verified</span> ':'')+
   '<a class="t" href="'+link+'">'+esc(x.name)+'</a><div class="dist">'+esc([x.subcategory,x.suburb].filter(Boolean).join(' · '))+'</div>'+(d?'<div class="why">'+esc(d)+'</div>':'')+'</li>'}
 fetch(U+'/rest/v1/public_listings?'+q,{headers:{apikey:K,Authorization:'Bearer '+K}}).then(function(r){return r.ok?r.json():[]}).then(function(a){
- a=(a||[]).filter(function(x){return x.sponsored||!s||x.suburb_slug===s});if(!a.length)return;
+ a=(a||[]).filter(function(x){if(!x.sponsored&&x.claimed_page){var c=own(x.claimed_page).replace(p,'');if(c&&document.querySelector('section.claimed a[href$="'+c.replace(/"/g,'')+'"]'))return false}return x.sponsored||!s||x.suburb_slug===s});if(!a.length)return;
  var sp=a.filter(function(x){return x.sponsored}).slice(0,6),fr=a.filter(function(x){return !x.sponsored}).slice(0,s?6:12),h='';
  if(sp.length)h+='<h2>Sponsored</h2><ul class="cards">'+sp.map(card).join('')+'</ul>';
  if(fr.length)h+='<h2>'+(document.querySelector('section.claimed')?'More local businesses':'Local businesses')+'</h2><ul class="cards">'+fr.map(card).join('')+'</ul>';
