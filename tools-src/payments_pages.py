@@ -18,11 +18,11 @@ def setmain(path,title,desc,body,faq=None):
     open(f,'w',encoding='utf-8').write(s)
 mail=f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 # ---------- CONTACT
-cf=[("How do I contact Family Day Out?",f"Email {EMAIL}. We reply within two business days."),
+cf=[("How do I contact Family Day Out?",f"Email {EMAIL}. We reply as soon as we can."),
     ("How do I change or cancel my paid listing?","Use the Manage my subscription link on this page. Sign in with the email you paid with to update your card, download invoices or cancel."),
     ("How do I fix wrong details on a place page?","Click Report a problem on that page, or email us with the page link and what needs changing."),
     ("Can I phone you?","We handle everything by email so there is a written record and nothing gets missed.")]
-contact=(f'<h1>Contact us</h1><p class="lede">The best way to reach us is by email: {mail}. We reply within two business days.</p>'
+contact=(f'<h1>Contact us</h1><p class="lede">The best way to reach us is by email: {mail}. We reply as soon as we can.</p>'
  '<h2>Parents</h2><ul><li>Spotted something wrong on a place page? Click <b>Report a problem</b> on that page, or email us the page link.</li><li>Know a great place we are missing? Email us its name and suburb.</li></ul>'
  '<h2>Businesses</h2><ul><li><a href="../register-your-business/">Add your business free</a> or <a href="../claim-your-business/">claim a listing that&#8217;s already here</a>.</li>'
  '<li>See the plans on <a href="../list-your-venue/">List your business</a>.</li>'
@@ -44,7 +44,7 @@ terms=(f'<h1>Terms of use</h1><p class="meta">Last updated {UPD}</p>'
  '<li>We can refuse, change or remove a listing that is wrong, misleading, unsafe or not suitable for families.</li></ul>'
  '<h2>3. Paid plans</h2><ul><li>Our paid plans are <b>Local</b> ($9 a month or $90 a year) and <b>Regional</b> ($19 a month or $190 a year), in Australian dollars. We are not registered for GST, so no GST is charged.</li>'
  '<li>You pay in advance by card through Stripe, our payment provider. Your plan <b>renews automatically</b> each month or year until you cancel.</li>'
- '<li>Paid features (more photos, hours, prices, booking link and Sponsored spots in the suburbs you choose) switch on automatically as soon as your payment goes through. The Verified badge is added after our team checks your business, usually within two business days.</li>'
+ '<li>Paid features (more photos, hours, prices, booking link and Sponsored spots in the suburbs you choose) switch on automatically as soon as your payment goes through. The Verified badge is added after our team checks your business.</li>'
  f'<li><b>Cancel any time</b> through <a href="{PORTAL}" rel="nofollow noopener" target="_blank">Manage my subscription</a> or by emailing us. Paid features stay on until the end of the period you have paid for, then your listing moves to Free and stays live.</li>'
  '<li>If a payment fails, Stripe will try again. If it still fails, your listing moves to Free until payment is made.</li>'
  '<li>We do not give refunds for part of a month or year, except where the law requires it.</li>'
@@ -79,7 +79,7 @@ setmain('privacy','Privacy Policy | Family Day Out','How Family Day Out collects
 f=f'{R}/thanks/index.html';s=open(f,encoding='utf-8').read()
 s=re.sub(r'<!--kdo-pay-->.*?<!--/kdo-pay-->','',s,flags=re.S)
 pay=('<!--kdo-pay--><div id="t-pay" hidden class="claimed"><h2>Pay for your <span id="t-plan"></span> plan</h2>'
- '<p>Pay now and we&#8217;ll switch on your paid features within two business days. Cancel any time.</p>'
+ '<p>Your paid features switch on as soon as your payment goes through. Cancel any time.</p>'
  '<div class="btns"><a class="plan-btn" id="t-pm" href="#">Pay monthly (<span id="t-mp"></span>)</a><a class="ghost" id="t-py" href="#">Pay yearly (<span id="t-yp"></span>, 2 months free)</a></div>'
  '<p class="meta">Secure payment by Stripe. You can pay later from the email we send you.</p></div>'
  '<script>(function(){var L='+json.dumps(LINKS)+',P={local:["$9/month","$90/year"],regional:["$19/month","$190/year"]},d;'

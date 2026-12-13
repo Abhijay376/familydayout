@@ -83,7 +83,7 @@ PLANS=('<h2>Plans</h2><div class="tblwrap"><table class="plans"><thead><tr><th>P
 def btns(p,who):
     return f'<div class="btns"><a class="plan-btn" href="{p}register-your-business/">List your business free</a> <a class="ghost" href="{p}claim-your-business/">Claim a listing that&#8217;s already here</a></div>'
 def common_faq(who):
-    return [(f"How do I list my business in the {who} directory?",f"Click \"List your business free\", fill in the form and pick your plan. We check your details by hand, then build your listing from your own website in our words. Most listings go live within two business days."),
+    return [(f"How do I list my business in the {who} directory?",f"Click \"List your business free\", fill in the form and pick your plan. We check your details by hand, then build your listing from your own website in our words. We email you as soon as your listing is live."),
      ("Is my business already listed?","It may be. Search your suburb or look through the list on this page. If you find it, click \"Claim\" on the page to take it over and fix the details for free."),
      ("How much does it cost?","Listing is free. Local is $9 a month and Regional is $19 a month (GST included), with more photos, hours, prices, a booking link, a Verified badge and sponsored spots on suburb pages."),
      ("Do you link to my website?","Yes. Every listing links to the business's own website."),
@@ -147,7 +147,7 @@ for slug,title,who,opt,why,fields,hascat in ALL:
     depth=2;p='../../';url=f'list-your-venue/{slug}/'
     n=counts.get(slug,(0,0))[1]
     fields=fields or ["Name, address, category and a short description","Opening hours and prices","Photos (1 free, up to 20 on paid plans)","Booking link, phone and email","Toilets, parking, prams and access details"]
-    F=[(f"How do I add my {who} to Family Day Out?",f"Click \"Add my listing\", fill in the form (it takes about 5 minutes) and pick a plan. We check it by hand and build your page from your own website, in our words. Most listings go live within two business days."),
+    F=[(f"How do I add my {who} to Family Day Out?",f"Click \"Add my listing\", fill in the form (it takes about 5 minutes) and pick a plan. We check it by hand and build your page from your own website, in our words. We email you as soon as your listing is live."),
        ("Is it free?","Yes. The Free plan costs nothing. Local is $9 a month (up to 10 suburbs) and Regional is $19 a month (up to 20 suburbs), GST included, with no lock-in."),
        ("Where will my listing show?","On your own page, first on your suburb page and its matching category page, and in our business directory. Paid plans also show you, labelled Sponsored, on the suburbs you pick."),
        ("How do I pay for a paid plan?","Monthly by card or direct debit. If a payment fails, your listing moves back to Free and stays live."),

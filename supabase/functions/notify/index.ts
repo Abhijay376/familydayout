@@ -89,7 +89,7 @@ async function notifyListing(id: string) {
   if (!n.received && l.status !== "live") {
     await addContact(to);
     if (await send(to, `We've got your listing: ${l.name}`, wrap("Thanks, we've got your listing", P(`Thanks for adding <b>${name}</b> to Family Day Out.`) +
-      P("We check every new listing within one business day. We'll email you as soon as it's live, or if anything needs changing.") +
+      P("We check every new listing and will email you as soon as it's live, or if anything needs changing.") +
       P("While you wait, you can add photos, your opening hours and a booking link in your dashboard. Complete listings get more clicks from parents."),
       ["Open my dashboard", dash]))) { n.received = new Date().toISOString(); done.push("received"); }
   }
@@ -108,7 +108,7 @@ async function notifyListing(id: string) {
   if (l.status === "changes" && l.review_notes && n.changes !== hash(l.review_notes)) {
     if (await send(to, `A quick change needed: ${l.name}`, wrap("A quick change is needed", P(`Thanks for your listing for <b>${name}</b>. Before it goes live, please update the following:`) +
       `<div style="background:#fff3cc;border-radius:10px;padding:12px 14px;margin:0 0 14px">${esc(l.review_notes).replace(/\n/g, "<br>")}</div>` +
-      P("Make the change in your dashboard and save. We'll check it again within one business day."), ["Update my listing", dash]))) { n.changes = hash(l.review_notes); done.push("changes"); }
+      P("Make the change in your dashboard and save. We'll check it again and email you."), ["Update my listing", dash]))) { n.changes = hash(l.review_notes); done.push("changes"); }
   }
   if (isSponsored(l)) {
     const subs: string[] = l.sponsor_suburbs || [];

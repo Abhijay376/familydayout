@@ -44,7 +44,7 @@ extra=[("How much does it cost to list a business on Family Day Out?","Nothing. 
  ("I run a mobile business. Can I list it?","Yes. Party entertainers, mobile farms, swim teachers and other businesses that travel can list with a home suburb and pick the suburbs they cover on a paid plan."),
  ("Can I list an event or school holiday program?","Yes. Events and holiday programs show on our What's on pages and link to your listing. Local includes 2 a month and Regional is unlimited."),
  ("Do you link to my website?","Yes. Every listing links to your own website, and paid listings also show your phone, email and booking link."),
- ("How do I change my details later?","Email hello@familydayout.com.au and we update your page, usually within two business days.")]
+ ("How do I change my details later?","Email hello@familydayout.com.au and we update your page. If your listing is in the business dashboard, you can change it yourself any time.")]
 qs=''.join(f'<!--kdo-lyv--><h3>{e(q)}</h3><p>{e(a)}</p><!--/kdo-lyv-->' for q,a in extra)
 # insert extras before closing of prose (after last FAQ)
 k=s.find('</div>',s.find('<h2>Questions</h2>'))
