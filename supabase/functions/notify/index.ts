@@ -191,7 +191,8 @@ async function daily() {
     const missing: string[] = [];
     if (!l.industry) missing.push("Pick your industry.");
     if (!l.suburb_slug) missing.push("Pick your suburb from the list.");
-    if ((l.description || "").trim().length < 40) missing.push("Add a description for parents (at least a couple of sentences): what families can do there and the ages it suits.");
+    const linked = /^https:\/\/(www\.)?familydayout\.com\.au\//i.test(l.claimed_page || "");
+    if (!linked && (l.description || "").trim().length < 40) missing.push("Add a description for parents (at least a couple of sentences): what families can do there and the ages it suits.");
     if (missing.length && l.status === "review") {
       await db.from("listings").update({ status: "changes", review_notes: missing.join("\n"), needs_review: false, score: s, reviewed_at: new Date().toISOString() }).eq("id", l.id);
       back.push(`${esc(l.name)} (${esc(l.suburb || "")}): ${esc(missing.join(" "))}`);
