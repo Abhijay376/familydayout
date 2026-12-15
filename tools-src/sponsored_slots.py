@@ -6,9 +6,9 @@ R='/home/claude/fdo-repo'
 SB_URL='https://xacvwrgykbwreasmqjxg.supabase.co'
 SB_KEY='sb_publishable_dgNNat2KvYjc0-pOOemSrg_El-kKDIk'   # public key, read-only through the safe view
 LISTS={'cafes':['cafes-restaurants'],'pools':['pools-water-parks','swim-schools'],
- 'rainy-day':['indoor-play-centres','cinemas','climbing-gyms','museums-galleries','shopping-centres','party-venues-entertainers'],
+ 'rainy-day':['indoor-play-centres','cinemas','climbing-gyms','museums-galleries','shopping-centres','party-venues-entertainers','gaming'],
  'school-holidays':['school-holiday-programs','sailing-water-sports','zoos-farms-wildlife-parks','kids-classes-activities','holiday-parks'],
- 'toddlers':['indoor-play-centres','kids-classes-activities','swim-schools'],'teens':['sailing-water-sports','climbing-gyms','cinemas','indoor-play-centres']}
+ 'toddlers':['indoor-play-centres','kids-classes-activities','swim-schools'],'teens':['sailing-water-sports','gaming','climbing-gyms','cinemas','indoor-play-centres']}
 JS=r"""(function(){var el=document.getElementById('kdo-spons');if(!el||!window.fetch)return;
 var U=%URL%,K=%KEY%,s=el.getAttribute('data-s')||'',ind=el.getAttribute('data-i')||'',p=el.getAttribute('data-p')||'/';
 var q='select=id,name,claimed_page,subcategory,suburb,suburb_slug,description,photos,verified,plan,sponsored&order=sponsored.desc,plan.desc,updated_at.desc&limit=24';

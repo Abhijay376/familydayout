@@ -13,7 +13,7 @@ const IND: Record<string, string> = {
   "pools-water-parks": "Pools and water parks", "kids-classes-activities": "Kids classes", "school-holiday-programs": "School holiday programs",
   "party-venues-entertainers": "Party venues and entertainers", "zoos-farms-wildlife-parks": "Zoos, farms and wildlife parks",
   "museums-galleries": "Museums and galleries", "climbing-gyms": "Climbing gyms", "cinemas": "Cinemas", "shopping-centres": "Shopping centres",
-  "holiday-parks": "Holiday parks", "sailing-water-sports": "Sailing and water sports", "other": "Other" };
+  "holiday-parks": "Holiday parks", "sailing-water-sports": "Sailing and water sports", "gaming": "Gaming and video game parties", "other": "Other" };
 const BAD = /\b(fuck|shit|cunt|porn|xxx|casino|viagra|crypto|bitcoin|escort|loan shark)\b/i;
 
 function serviceKey(): string {
