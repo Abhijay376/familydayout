@@ -17,7 +17,7 @@ main=('<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb" id="crumbs"
 INDN={"indoor-play-centres":"Indoor play","cafes-restaurants":"Cafes and restaurants","swim-schools":"Swim schools","pools-water-parks":"Pools and water parks",
  "kids-classes-activities":"Kids classes","school-holiday-programs":"School holiday programs","party-venues-entertainers":"Party venues and entertainers",
  "zoos-farms-wildlife-parks":"Zoos, farms and wildlife parks","museums-galleries":"Museums and galleries","climbing-gyms":"Climbing gyms","cinemas":"Cinemas",
- "shopping-centres":"Shopping centres","holiday-parks":"Holiday parks","other":"Other"}
+ "shopping-centres":"Shopping centres","holiday-parks":"Holiday parks","sailing-water-sports":"Sailing and water sports","other":"Other"}
 JS=r'''<script>(function(){var U=%U%,K=%K%,IN=%IN%,el=document.getElementById('biz');
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function safe(u){return /^https?:\/\//i.test(u||'')?u:''}

@@ -6,6 +6,14 @@ R='/home/claude/fdo-repo'; BASE='https://www.familydayout.com.au/'
 spec=importlib.util.spec_from_file_location('b','/home/claude/tools/build_biz_directory.py')
 e=lambda x:html.escape(x,quote=False)
 G={
+"sailing-water-sports":dict(title="Sailing and water sports",who="sailing and water sports",
+ intro="Kids' sailing programs, sailing schools, kayak and paddleboard hire and other water sports for families across Victoria. A great outdoor activity for the summer holidays.",
+ look=["Instructors with a current Australian Sailing or Paddle Australia qualification, first aid and a Victorian Working with Children Check","Boats, sails and lifejackets supplied, and lifejackets worn the whole time on the water","Clear ages and levels, from first-timers to kids who already sail","Half-day sessions for younger kids, and a certificate at the end","A plan for bad weather, such as shore activities instead","Change rooms and showers at the club, and where parents can watch"],
+ timing="Summer school holiday programs (late December to January) fill fast. Book in November or early December. Many clubs also run weekend and term programs from spring.",
+ faq=[("What age can kids start sailing?","Many clubs run beginner programs for kids from about 7 to 12, and separate programs for teens from about 12 to 17."),
+      ("Does my child need to be a strong swimmer?","Being comfortable in the water helps, but kids wear a lifejacket the whole time they are on the water, and instructors stay close by in a safety boat."),
+      ("What if the weather is bad?","Sailing usually goes ahead in light rain and fresh breezes. If it's too windy or there's lightning, most programs switch to shore activities until it's safe."),
+      ("What should kids bring?","A hat, sunscreen, water bottle, snack, towel, spare clothes and shoes that can get wet. A spray jacket or wetsuit helps on cooler days.")]),
 "swim-schools":dict(title="Swim schools",who="swim schools",
  intro="Swim schools and learn-to-swim programs across Victoria for babies, toddlers and school-age kids.",
  look=["Teachers with a current swim teaching qualification (such as AUSTSWIM or Swim Australia) and a Victorian Working with Children Check","Small classes, especially for babies and toddlers","Clear levels, so you know what your child is working towards","A warm indoor pool if you want lessons all year","Make-up lessons if your child is sick","Free trial or assessment lesson before you sign up"],
@@ -42,15 +50,16 @@ def run():
     cut=src.find('counts={}')
     ns={}; exec(src[:cut],ns)
     head,foot,crumbs,bc,faqld,faqhtml,PLANS=ns['head'],ns['foot'],ns['crumbs'],ns['bc'],ns['faqld'],ns['faqhtml'],ns['PLANS']
-    for slug,g in G.items():
+    ONLY=['sailing-water-sports']
+    for slug,g in [(k,v) for k,v in G.items() if k in ONLY]:
         depth=2;p='../../';url=f'business-directory/{slug}/'
         h1=f"{g['title']} directory, Victoria"
         desc=f"{g['title']} in Victoria for families: what to look for, when to book and parents' questions. Run one? Be the first listed, free."
-        F=g['faq']+[(f"How do I list my business here?",f"Click \"Be the first listed\", fill in the form and pick a plan. We check it by hand and build your page from your own website. Listing is free.")]
+        F=g['faq']+[(f"How do I list my business here?",f"Click \"Be the first listed\" and create your free account, then add your listing. We check it and email you when it's live. Listing is free.")]
         crumbs_i=[("Business directory","business-directory/"),(g['title'],None)]
         ld=[{"@context":"https://schema.org","@type":"CollectionPage","name":h1,"url":BASE+url,"description":desc},faqld(F),bc(crumbs_i)]
         main=(f'<main><div class="prose" style="max-width:none"><h1>{e(h1)}</h1><p class="lede">{e(g["intro"])} We are adding the first listings now.</p>'
-          f'<section class="claimed" aria-label="Be the first listed"><h2>Run one? Be the first listed</h2><p>New listings in {e(g["who"])} show at the top of this page, on your suburb page and in the day planner. Listing is free.</p>'
+          f'<section class="claimed" aria-label="Be the first listed"><h2>Run one? Be the first listed</h2><p>New listings in {e(g["who"])} show at the top of this page, and on your suburb page. Listing is free.</p>'
           f'<div class="btns"><a class="plan-btn" href="{p}list-your-venue/{slug}/">Be the first listed</a></div></section>'
           f'<h2>What to look for</h2><ul>'+''.join(f'<li>{e(x)}</li>' for x in g['look'])+'</ul>'
           f'<h2>When to book</h2><p>{e(g["timing"])}</p>'
@@ -60,7 +69,7 @@ def run():
         os.makedirs(f'{R}/{url}',exist_ok=True)
         open(f'{R}/{url}index.html','w').write(head(f"{g['title']} Directory Victoria: What to Look For and How to List | Family Day Out",desc,BASE+url,ld,depth)+crumbs(crumbs_i,depth)+main+foot(depth))
     # add-a-listing pages: link to the new directory page
-    for slug,g in G.items():
+    for slug,g in [(k,v) for k,v in G.items() if k in ONLY]:
         f=f'{R}/list-your-venue/{slug}/index.html'; s=open(f).read()
         if f'business-directory/{slug}/' not in s:
             s=s.replace('<h2>Other industries</h2>',f'<p>See the <a href="../../business-directory/{slug}/">{e(g["title"].lower())} directory</a>.</p><h2>Other industries</h2>',1); open(f,'w').write(s)

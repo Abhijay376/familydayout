@@ -15,6 +15,7 @@ IND={"indoor-play-centres":["Indoor play centre","Trampoline park","Bowling and 
  "zoos-farms-wildlife-parks":["Open farm","Wildlife park","Zoo","Petting farm"],
  "museums-galleries":["Museum","Gallery","Science centre"],
  "climbing-gyms":["Bouldering gym","Rope climbing gym"],
+ "sailing-water-sports":["Sailing school","Kids sailing program","Kayak and paddleboard hire","Surf school","Water sports club"],
  "cinemas":["Cinema"],
  "shopping-centres":["Shopping centre"],
  "holiday-parks":["Holiday park","Caravan park","Camping ground"],
@@ -22,7 +23,7 @@ IND={"indoor-play-centres":["Indoor play centre","Trampoline park","Bowling and 
 INDNAME={"indoor-play-centres":"Indoor play","cafes-restaurants":"Cafes and restaurants","swim-schools":"Swim schools","pools-water-parks":"Pools and water parks",
  "kids-classes-activities":"Kids classes","school-holiday-programs":"School holiday programs","party-venues-entertainers":"Party venues and entertainers",
  "zoos-farms-wildlife-parks":"Zoos, farms and wildlife parks","museums-galleries":"Museums and galleries","climbing-gyms":"Climbing gyms","cinemas":"Cinemas",
- "shopping-centres":"Shopping centres","holiday-parks":"Holiday parks","other":"Other"}
+ "shopping-centres":"Shopping centres","holiday-parks":"Holiday parks","sailing-water-sports":"Sailing and water sports","other":"Other"}
 head=T[:T.find('<script type="application/ld+json">')]
 head=re.sub(r'<title>.*?</title>','<title>Business dashboard | Family Day Out</title>',head)
 head=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="Manage your Family Day Out business listing: details, photos, sponsored suburbs and plan."><meta name="robots" content="noindex">',head)
