@@ -27,6 +27,16 @@ G={
  faq=[("What age suits a video game party?","Most suit kids from about 6 up, and teens love them too. Ask which games they bring and check the age classifications."),
       ("Video game party at home or at a gaming centre?","A mobile game trailer comes to your house or park, so kids don't travel. A gaming centre has more space and no setup."),
       ("How long should a gaming party be?","An hour or two of gaming is plenty for most kids, with a break for food and cake.")]),
+"family-photography":dict(title="Family photographers",who="family photographers",
+ seo="Family Photographers Victoria: Outdoor Family Photo Sessions Directory | Family Day Out",
+ h1="Family photographers directory, Victoria",
+ intro="Outdoor family photo sessions in parks, beaches and gardens across Victoria, plus newborn, maternity and kids' portrait photographers. A relaxed way to mark a family day out.",
+ biz="Are you a family, newborn or kids' photographer? Add your business to our family photographers directory for free. Parents find you by suburb, and you can show your favourite parks and beaches for sessions.",
+ look=["Photos in their portfolio of families with kids the same age as yours","How long the session runs, and whether kids can take breaks to play","How many edited photos you get, and when","Where they shoot: parks, beaches or gardens near you, and a plan if it rains","Total price, including any travel fee, prints or albums","Public liability insurance, and a Victorian Working with Children Check if they photograph kids on their own"],
+ timing="Golden hour, the hour after sunrise or before sunset, gives the softest light. Spring and autumn are popular, and Christmas mini sessions book out early.",
+ faq=[("What should we wear for outdoor family photos?","Pick two or three colours that go together rather than matching outfits. Avoid big logos, and bring a spare top for little ones."),
+      ("What age is best for family photos?","Any age works. Toddlers do best with a short session and time to play, so ask the photographer how they handle little kids."),
+      ("What if it rains on the day?","Most photographers move the session to another day for free if the weather is bad. Ask about their weather plan before you book.")]),
 "swim-schools":dict(title="Swim schools",who="swim schools",
  intro="Swim schools and learn-to-swim programs across Victoria for babies, toddlers and school-age kids.",
  look=["Teachers with a current swim teaching qualification (such as AUSTSWIM or Swim Australia) and a Victorian Working with Children Check","Small classes, especially for babies and toddlers","Clear levels, so you know what your child is working towards","A warm indoor pool if you want lessons all year","Make-up lessons if your child is sick","Free trial or assessment lesson before you sign up"],
@@ -63,7 +73,7 @@ def run():
     cut=src.find('counts={}')
     ns={}; exec(src[:cut],ns)
     head,foot,crumbs,bc,faqld,faqhtml,PLANS=ns['head'],ns['foot'],ns['crumbs'],ns['bc'],ns['faqld'],ns['faqhtml'],ns['PLANS']
-    ONLY=['sailing-water-sports','gaming']
+    ONLY=['sailing-water-sports','gaming','family-photography']
     import urllib.request
     K='sb_publishable_dgNNat2KvYjc0-pOOemSrg_El-kKDIk'
     req=urllib.request.Request('https://xacvwrgykbwreasmqjxg.supabase.co/rest/v1/public_listings?select=id,name,industry,subcategory,suburb,suburb_slug,description,claimed_page,source&order=name',headers={'apikey':K,'Authorization':'Bearer '+K})
