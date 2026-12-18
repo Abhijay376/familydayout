@@ -1,0 +1,181 @@
+{
+ "croydon": {
+  "title": "Croydon with Kids: Town Park, Wyreena Sensory Play + New Slides",
+  "desc": "Croydon's best for kids: Town Park with toilets and creek trail, Wyreena's sensory playspace and cafe, and the renewed Croydon Park playground with three slides.",
+  "h1": "Things to do with kids in Croydon: sensory play, new slides and creek trails",
+  "h2": "5 best things to do with kids in Croydon",
+  "intro": "Croydon's big parks sit close to the shops, and two playgrounds were renewed in 2026.",
+  "picks": [
+   {
+    "name": "Town Park",
+    "url": "../../vic/croydon/town-park/",
+    "where": "Behind the Arndale shops and Croydon Civic Centre",
+    "why": "The town's main park, with a playground, half basketball court, athletics track and a creek running through it. It links to the Tarralla Creek Trail for a scoot or ride.",
+    "chips": [
+     "Public toilets",
+     "Dogs must be on a lead near the playground",
+     "Home of the Maroondah Festival each November"
+    ],
+    "src": "https://www.maroondah.vic.gov.au/Explore/Parks-and-playgrounds/Parks-and-Facilities/Town-Park",
+    "srcname": "Maroondah City Council"
+   },
+   {
+    "name": "Wyreena Reserve sensory playspace",
+    "url": "../../vic/croydon/wyreena-playspace/",
+    "where": "Wyreena Reserve, Croydon",
+    "why": "A playground built to spark the senses with texture, light and colour, next to the Wyreena Community Arts Centre.",
+    "chips": [
+     "Conservatory cafe on site",
+     "Arts centre next door"
+    ],
+    "src": "https://www.maroondah.vic.gov.au/Explore/Parks-and-playgrounds/Parks-and-Facilities/Wyreena-Reserve",
+    "srcname": "Maroondah City Council"
+   },
+   {
+    "name": "Croydon Park Z Space playground",
+    "url": "../../vic/croydon/playground-at-croydon-park/",
+    "where": "Behind Croydon Memorial Pool",
+    "why": "Renewed in May 2026 with three slides for different ages (toddler, junior and a double-wide senior slide), a spider climber, rope traverse, rock wall, challenge ladder and track slide.",
+    "chips": [
+     "Opened May 2026",
+     "Inclusive spinner",
+     "Suits toddlers to teens"
+    ],
+    "src": "https://www.maroondah.vic.gov.au/Development/Developing-Maroondah/Maroondah-projects/Croydon-Park-Z-Space-playspace-renewal",
+    "srcname": "Maroondah City Council"
+   },
+   {
+    "name": "Lipscombe Park playground",
+    "url": "../../vic/croydon/lipscombe-park-playground/",
+    "where": "Lipscombe Park, Croydon",
+    "why": "A renewed playground with two large play units and slides, monkey bars, a track slide, spinner, see-saw and rocker, plus a multi-bay swing set with a nest swing.",
+    "chips": [
+     "Recently renewed",
+     "Nest swing"
+    ],
+    "src": "https://www.maroondah.vic.gov.au/files/assets/public/v/1/documents/about-council/news/print-edition/maroondah-news-february-2026.pdf",
+    "srcname": "Maroondah News, Feb 2026"
+   },
+   {
+    "name": "Barngeong Reserve",
+    "url": "../../vic/croydon/barngeong-reserve/",
+    "where": "Off Bambra Street, Croydon North",
+    "why": "A big sports reserve with a playground and picnic shelter, linked to the Brushy Creek Trail. Handy if older kids are playing sport.",
+    "chips": [
+     "Public toilets",
+     "Picnic shelter",
+     "On the Brushy Creek Trail"
+    ],
+    "src": "https://www.maroondah.vic.gov.au/Explore/Parks-and-playgrounds/Parks-and-Facilities/Barngeong-Reserve",
+    "srcname": "Maroondah City Council"
+   }
+  ]
+ },
+ "ringwood": {
+  "title": "Ringwood with Kids: Lake Park Treetop Play Trail + Realm Library",
+  "desc": "Ringwood Lake Park has a treetop play trail, sand and water play and a Liberty swing. Realm Library opposite the station runs storytimes and a free kids' coding club.",
+  "h1": "Things to do with kids in Ringwood: lake park play trail, library and playgrounds",
+  "h2": "3 best things to do with kids in Ringwood",
+  "intro": "Ringwood's best family spots are a short walk from Ringwood Station and Eastland.",
+  "picks": [
+   {
+    "name": "Ringwood Lake Park",
+    "url": "../../vic/ringwood/ringwood-lake-park/",
+    "where": "Ringwood, 8.5 hectares",
+    "why": "A lake with a bridge, a 1.1 km walking loop and an award-shortlisted playground: a play trail through the tree canopy, rope courses, track glides, cubbies, animal sculptures and a creek for sand and water play.",
+    "chips": [
+     "Accessible play and a Liberty swing",
+     "BBQs and picnic shelters",
+     "Good for all ages"
+    ],
+    "src": "https://www.maroondah.vic.gov.au/Explore/Parks-and-playgrounds/Parks-and-Facilities/Ringwood-Lake-Park",
+    "srcname": "Maroondah City Council"
+   },
+   {
+    "name": "Realm Library",
+    "url": "../../vic/ringwood/realm/",
+    "where": "Ringwood Town Square, opposite Ringwood Station",
+    "why": "A big, bright library with spaces for kids, storytimes for babies and toddlers, holiday activities and CoderDojo, a free coding and robotics club for ages 7 to 17.",
+    "chips": [
+     "Open weekends 10am to 5pm",
+     "Book storytimes ahead",
+     "Lift access for prams",
+     "Indoors for rainy days"
+    ],
+    "src": "https://www.yourlibrary.com.au/locations-hours/realm-library/",
+    "srcname": "Your Library"
+   },
+   {
+    "name": "Ambrie Reserve playspace",
+    "url": "../../vic/ringwood/ambrie-avenue-playground/",
+    "where": "Ambrie Avenue, off Oban Road",
+    "why": "A neighbourhood playground rebuilt in 2022 with a combination unit and two slides, a 3-bay swing (toddler, flat and nest seats), a spinner, a rocker and a see-saw.",
+    "chips": [
+     "Sealed path around the playground",
+     "Onsite parking",
+     "Picnic table"
+    ],
+    "src": "https://www.maroondah.vic.gov.au/Explore/Parks-and-playgrounds/Parks-and-Facilities/Ambrie-Reserve-and-Playspace",
+    "srcname": "Maroondah City Council"
+   }
+  ]
+ },
+ "eltham": {
+  "title": "Eltham with Kids: Miniature Railway Rides + Adventure Playground",
+  "desc": "Ride the Diamond Valley miniature railway at Eltham Lower Park on Sundays, then try the Eltham North Adventure Playground and the Diamond Creek Trail.",
+  "h1": "Things to do with kids in Eltham: miniature train rides, adventure play and river trails",
+  "h2": "4 best things to do with kids in Eltham",
+  "intro": "Eltham's family favourites sit along the Yarra River and Diamond Creek.",
+  "picks": [
+   {
+    "name": "Eltham Lower Park and Diamond Valley Railway",
+    "url": "../../vic/eltham/eltham-lower-park/",
+    "where": "Main Road, near Fitzsimons Lane",
+    "why": "Ride a miniature railway with steam, electric and diesel locos, run by volunteers. The park also has two playgrounds, including the Eltham Copper Butterfly Playspace, beside the Yarra River.",
+    "chips": [
+     "Trains run every Sunday",
+     "Also most public holidays and Wednesdays in school holidays",
+     "Fenced off-lead dog oval"
+    ],
+    "src": "https://www.nillumbik.vic.gov.au/Explore/Parks-reserves-and-playgrounds/Eltham-Lower-Park",
+    "srcname": "Nillumbik Shire Council"
+   },
+   {
+    "name": "Eltham North Adventure Playground",
+    "url": "../../vic/eltham-north/eltham-north-adventure-playground/",
+    "where": "Wattletree Road, Eltham North",
+    "why": "A playground designed for imaginative play, with a swing that people of all abilities can use.",
+    "chips": [
+     "All-abilities swing",
+     "Free"
+    ],
+    "src": "https://www.nillumbik.vic.gov.au/files/assets/public/v/2/explore/sport-and-recreation/exploring-nillumbik-map.pdf",
+    "srcname": "Nillumbik Shire Council"
+   },
+   {
+    "name": "Alistair Knox Park",
+    "url": "../../vic/eltham/alistair-knox-park/",
+    "where": "Central Eltham, on the Diamond Creek Trail",
+    "why": "A park in the middle of Eltham with a playground, right on the Diamond Creek Trail for a walk or ride.",
+    "chips": [
+     "Playground listed for renewal in 2025-26",
+     "Close to the shops and library"
+    ],
+    "src": "https://www.nillumbik.vic.gov.au/Develop/Council-projects-and-works/Alistair-Knox-Park-playground-renewal",
+    "srcname": "Nillumbik Shire Council"
+   },
+   {
+    "name": "Eltham Leisure Centre",
+    "url": "../../vic/eltham/eltham-leisure-centre/",
+    "where": "Eltham",
+    "why": "An indoor option for a cold or wet day, with a pool and a cafe.",
+    "chips": [
+     "Indoors",
+     "Entry fee applies"
+    ],
+    "src": "https://www.nillumbik.vic.gov.au/files/assets/public/v/2/explore/sport-and-recreation/exploring-nillumbik-map.pdf",
+    "srcname": "Nillumbik Shire Council"
+   }
+  ]
+ }
+}
