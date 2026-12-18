@@ -14,6 +14,7 @@ const IND: Record<string, string> = {
   "party-venues-entertainers": "Party venues and entertainers", "zoos-farms-wildlife-parks": "Zoos, farms and wildlife parks",
   "museums-galleries": "Museums and galleries", "climbing-gyms": "Climbing gyms", "cinemas": "Cinemas", "shopping-centres": "Shopping centres",
   "holiday-parks": "Holiday parks", "sailing-water-sports": "Sailing and water sports", "gaming": "Gaming and video game parties", "family-photography": "Family photographers", "other": "Other" };
+const FAMILY = /\b(kid|kids|child|children|family|families|parent|parents|toddler|toddlers|baby|babies|teen|teens|junior|juniors|school|play|party|parties|class|classes|lesson|lessons|holiday|camp|playground|park|museum|zoo|farm|sailing|swim|cafe)\b/i;
 const BAD = /\b(fuck|shit|cunt|porn|xxx|casino|viagra|crypto|bitcoin|escort|loan shark)\b/i;
 
 function serviceKey(): string {
@@ -187,6 +188,10 @@ async function daily() {
     const { s, tips } = score(l);
     if (BAD.test(text) || links > 2) {
       flagged.push(`${esc(l.name)} (${esc(l.suburb || "")}): unsuitable words or too many links. Left for you to check.`); continue;
+    }
+    const famlinked = /^https:\/\/(www\.)?familydayout\.com\.au\//i.test(l.claimed_page || "");
+    if (!famlinked && !FAMILY.test([l.name, l.description, l.subcategory].join(" "))) {
+      flagged.push(`${esc(l.name)} (${esc(l.suburb || "")}): the listing doesn't mention kids, families or an activity. Left for you to check.`); continue;
     }
     const missing: string[] = [];
     if (!l.industry) missing.push("Pick your industry.");
